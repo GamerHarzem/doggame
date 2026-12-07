@@ -6,166 +6,183 @@
 <title>DogGame</title>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#9fd8ff">
+<meta name="theme-color" content="#1e3a8a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DogGame">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#0e1b45;font-family:"Lilita One",Impact,"Arial Black",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0a1230;font-family:"Lilita One",Impact,"Arial Black",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{display:block}
 .hidden{display:none !important}
 button,input,select{font-family:inherit}
 
-/* Üst skor & süre çubuğu */
-#top{position:fixed;top:8px;left:50%;transform:translateX(-50%);display:flex;gap:0;align-items:stretch;z-index:10}
-#top #scoreB,#top #scoreR{min-width:84px;text-align:center;padding:2px 22px;font-size:34px;color:#fff;text-shadow:-2px -2px 0 #0a1230,2px -2px 0 #0a1230,-2px 2px 0 #0a1230,2px 2px 0 #0a1230}
-#top #scoreB{background:linear-gradient(#2f7ff0,#1b3fa0);border:3px solid #0a1230;border-radius:12px 0 0 12px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%)}
-#top #scoreR{background:linear-gradient(#e83030,#8a1018);border:3px solid #0a1230;border-radius:0 12px 12px 0;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
-#top #timer{background:rgba(0,0,0,.65);color:#fff;padding:3px 18px;margin:0 6px;border-radius:999px;font-size:28px;align-self:center;border:2px solid rgba(255,255,255,.25)}
-#msg{position:fixed;top:40%;left:50%;transform:translateX(-50%);font-size:24px;color:#fff;background:rgba(10,18,48,.9);border:3px solid #0a1230;padding:10px 20px;border-radius:14px;display:none;z-index:25;text-shadow:0 2px 0 #000}
+/* === ÜST SKOR VE SÜRE HUD === */
+#top{position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center;z-index:15}
+#top #scoreB,#top #scoreR{min-width:86px;text-align:center;padding:4px 22px;font-size:34px;color:#fff;border:3px solid #0a1230;box-shadow:0 4px 0 #0a1230,inset 0 3px 0 rgba(255,255,255,.35);text-shadow:-2px -2px 0 #0a1230,2px -2px 0 #0a1230,-2px 2px 0 #0a1230,2px 2px 0 #0a1230}
+#top #scoreB{background:linear-gradient(180deg,#3b8cff,#1b46b8);border-radius:14px 4px 4px 14px;transform:skewX(-6deg)}
+#top #scoreR{background:linear-gradient(180deg,#ff4747,#9e111b);border-radius:4px 14px 14px 4px;transform:skewX(6deg)}
+#top #timer{background:linear-gradient(180deg,#243356,#101930);color:#fff;padding:5px 20px;border-radius:999px;font-size:26px;border:3px solid #0a1230;box-shadow:0 4px 0 #0a1230;display:flex;align-items:center;gap:6px;text-shadow:0 2px 0 #000}
 
-/* Maç içi kontroller */
-#joy{position:fixed;left:30px;bottom:30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.14);border:3px solid rgba(255,255,255,.35);z-index:10}
-#knob{position:absolute;left:42px;top:42px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6aa8ff,#1f4fd0 70%);border:3px solid #0a1230}
-.btn{position:fixed;width:80px;height:80px;border-radius:50%;border:4px solid #0a1230;font-size:15px;color:#fff;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25);cursor:pointer;z-index:10}
-.btn.icon{font-size:36px}
-#btnAtk{background:radial-gradient(circle,#ff9a3c,#e8601a);width:96px;height:96px;right:20px;bottom:36px}
-#btnAb{background:radial-gradient(circle,#26427e,#0f1f50);color:#fff;width:72px;height:72px;right:128px;bottom:26px}
-#btnJump{background:radial-gradient(circle,#4be05a,#1f9a30);width:68px;height:68px;right:214px;bottom:26px}
-.editLayout .btn,.editLayout #joy{outline:3px dashed #fff;outline-offset:4px}
-
-/* Cüzdan & Emojiler */
-#wallet{position:fixed;top:12px;right:12px;z-index:50;display:flex;gap:10px}
-#wallet .cur{display:flex;align-items:center;gap:6px;padding:4px 12px;background:#0c1740;border:3px solid #0a1230;border-radius:12px;color:#fff}
-#wallet .cur span,#wallet .cur small{font-size:18px}
-.coin{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6a8,#f5c400 55%,#b8860b);border:2px solid #7a3d08;display:flex;align-items:center;justify-content:center;font-size:13px;color:#222}
-#emotes{position:fixed;top:70px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(10,18,48,.75);border:2px solid #0a1230;border-radius:14px;padding:6px 8px;z-index:40}
+/* === EMOJİ BAR === */
+#emotes{position:fixed;top:68px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:rgba(255,255,255,.92);border:3px solid #0a1230;border-radius:16px;padding:5px 8px;box-shadow:0 4px 0 #0a1230;z-index:15}
 #emotes:empty{display:none}
-#emotes button{width:46px;height:46px;border:2px solid #0a1230;border-radius:12px;background:#fff;font-size:24px;cursor:pointer}
+#emotes button{width:42px;height:42px;border:2px solid #0a1230;border-radius:11px;background:#fff;font-size:22px;cursor:pointer;transition:transform .1s}
+#emotes button:active{transform:scale(.9)}
 
-/* HUD yardımcı butonlar */
-#layoutBar{position:fixed;top:12px;left:12px;z-index:12;display:flex;gap:6px}
-.hudBtn,#potionBtn,#hpPotionBtn,#bombBtn,#quitBtn,#rideBtn,#chatBtn{padding:8px 12px;border:3px solid #0a1230;border-radius:10px;background:rgba(10,18,48,.82);color:#fff;font-size:13px;cursor:pointer;z-index:12}
-#potionBtn{top:100px;right:8px;position:fixed;background:#22c55e}
-#hpPotionBtn{top:100px;right:128px;position:fixed;background:#ef4444}
-#bombBtn{top:100px;right:248px;position:fixed;background:#f97316}
-#quitBtn{top:150px;right:8px;position:fixed;background:#dc2626}
-#rideBtn{top:196px;right:8px;position:fixed;background:#7c3aed}
-#flyUp{right:224px;bottom:30px;background:#22c55e;color:#fff}
-#flyDown{right:124px;bottom:30px;background:#7c3aed;color:#fff}
+/* === CÜZDAN & SAĞ ÜST MAÇ İÇİ SAYAÇLAR === */
+#wallet{position:fixed;top:12px;right:12px;z-index:50;display:flex;gap:8px;align-items:center}
+#wallet .cur{display:flex;align-items:center;gap:8px;padding:4px 14px;background:linear-gradient(180deg,#1c2a4e,#0e1730);border:3px solid #0a1230;border-radius:14px;color:#fff;box-shadow:0 4px 0 #0a1230;text-shadow:0 2px 0 #000}
+#wallet .cur span{font-size:18px}
+.coin{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6a8,#f5c400 55%,#b8860b);border:2px solid #7a3d08;display:flex;align-items:center;justify-content:center;font-size:13px;color:#222}
+.gemIcon{font-size:18px;filter:drop-shadow(0 2px 0 #0a1230)}
+
+#hudConsumables{position:fixed;top:62px;right:12px;z-index:15;display:flex;gap:8px;align-items:center}
+.cPill{padding:6px 12px;border:3px solid #0a1230;border-radius:12px;color:#fff;font-size:14px;box-shadow:0 4px 0 #0a1230,inset 0 2px 0 rgba(255,255,255,.35);cursor:pointer;text-shadow:0 2px 0 #0a1230}
+#bombBtn{background:linear-gradient(180deg,#ff9a3c,#e05a00)}
+#hpPotionBtn{background:linear-gradient(180deg,#ff5e7e,#c81d4e)}
+#potionBtn{background:linear-gradient(180deg,#38d973,#15803d)}
+#quitBtn{position:fixed;top:108px;right:12px;z-index:15;padding:6px 14px;border:3px solid #0a1230;border-radius:12px;background:linear-gradient(180deg,#ff4757,#b01020);color:#fff;font-size:14px;box-shadow:0 4px 0 #0a1230;cursor:pointer;text-shadow:0 2px 0 #0a1230}
+
+/* === MAÇ İÇİ KONTROLLER === */
+#joy{position:fixed;left:28px;bottom:28px;width:144px;height:144px;border-radius:50%;background:radial-gradient(circle,rgba(74,160,255,.15),rgba(31,79,208,.35));border:4px solid rgba(110,185,255,.65);box-shadow:0 0 20px rgba(47,127,240,.35);z-index:12}
+#knob{position:absolute;left:42px;top:42px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7cc0ff,#1f55d8 70%);border:3px solid #0a1230;box-shadow:0 4px 0 #0a1230}
+.btn{position:fixed;border-radius:50%;border:4px solid #0a1230;color:#fff;box-shadow:0 6px 0 #0a1230,inset 0 4px 0 rgba(255,255,255,.35);cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #0a1230}
+#btnAtk{background:radial-gradient(circle at 35% 30%,#ff8b4d,#d94111);width:104px;height:104px;right:22px;bottom:28px;font-size:44px}
+#btnAb{background:radial-gradient(circle at 35% 30%,#ffe45e,#e09600);width:78px;height:78px;right:136px;bottom:84px;font-size:34px;box-shadow:0 6px 0 #0a1230,0 0 18px rgba(255,210,60,.65)}
+#btnJump{background:radial-gradient(circle at 35% 30%,#5ea8ff,#1d56c4);width:70px;height:70px;right:140px;bottom:14px;font-size:30px}
+#rideBtn{position:fixed;top:152px;right:12px;z-index:15;padding:7px 14px;border:3px solid #0a1230;border-radius:12px;background:linear-gradient(180deg,#8b5cf6,#5b21b6);color:#fff;font-size:14px;box-shadow:0 4px 0 #0a1230;cursor:pointer}
+#flyUp{right:226px;bottom:84px;width:66px;height:66px;background:#22c55e;font-size:28px}
+#flyDown{right:226px;bottom:14px;width:66px;height:66px;background:#7c3aed;font-size:28px}
 body.riding #btnAtk,body.riding #btnAb,body.riding #btnJump{display:none}
+.editLayout .btn,.editLayout #joy{outline:3px dashed #ffd23c;outline-offset:4px}
 
-/* Paneller */
-.panel-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.75);z-index:20}
-.panel{background:linear-gradient(#26427e,#14244e);border:4px solid #0a1230;padding:22px;border-radius:18px;text-align:center;min-width:270px;max-width:92vw;max-height:92vh;overflow:auto;color:#fff}
-.panel.wide{max-width:min(900px,95vw)}
-.panel h1,.panel h2,.panel h3,.panel p{margin:0 0 8px;color:#fff;text-shadow:-1px -1px 0 #0a1230,1px -1px 0 #0a1230,-1px 1px 0 #0a1230,1px 1px 0 #0a1230}
-.panel p{font-size:14px;line-height:1.45}
-.mode,#replay,#toMenu,#shopBtn,#shopClose,.wideBtn{display:block;width:100%;margin:8px 0;padding:12px;font-size:17px;border:3px solid #0a1230;border-radius:12px;color:#fff;background:#4400FF;cursor:pointer}
-#replay{background:#35d84a}
-#toMenu,#shopClose,#lobbyClose,#leaveBtn,#nickClose,#questClose,#fgClose{background:#5577AA}
-.shopLayout{display:flex;gap:16px;align-items:flex-start;text-align:left}
-.previewBox{flex:0 0 250px;background:rgba(0,0,0,.28);border-radius:14px;padding:8px;text-align:center}
-#previewCanvas{width:240px;height:280px;display:block;margin:0 auto}
-#shopList{flex:1;min-width:0;max-height:60vh;overflow:auto;padding-right:4px}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15);color:#fff;font-size:15px;cursor:pointer}
-.item button{padding:8px 12px;border:2px solid #0a1230;border-radius:8px;background:#4400FF;color:#fff;cursor:pointer;white-space:nowrap}
-.item button.alt{background:#5577AA}
-.codeRow{display:flex;gap:6px;margin:8px 0}
-.codeRow input,#nameIn,#joinCode,#breedSel,#nickIn{width:100%;box-sizing:border-box;padding:10px;border:3px solid #0a1230;border-radius:12px;font-size:16px;background:#fff;color:#111}
-.codeRow button{padding:10px 14px;border:3px solid #0a1230;border-radius:12px;background:#FFCC00;color:#000;cursor:pointer}
-@media (max-width:640px){
-  .shopLayout{flex-direction:column;align-items:stretch}
-  .previewBox{flex-basis:auto}
-  #previewCanvas{width:200px;height:230px}
-  #shopList{max-height:38vh}
-}
-.teamBtn{padding:10px 16px;border:3px solid #0a1230;border-radius:12px;color:#fff;margin:2px;cursor:pointer}
-.teamBtn[data-team="blue"]{background:#1b3fa0}
-.teamBtn[data-team="red"]{background:#b81d24}
-.code5{font-size:24px;letter-spacing:4px;background:#fff;color:#111;padding:6px 14px;border-radius:12px;border:3px solid #0a1230;display:inline-block}
-#roster div{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+#layoutBar{position:fixed;top:12px;left:12px;z-index:15;display:flex;gap:6px}
+.hudBtn{padding:7px 13px;border:3px solid #0a1230;border-radius:12px;background:linear-gradient(180deg,#2d3b5e,#18223b);color:#fff;font-size:13px;box-shadow:0 4px 0 #0a1230;cursor:pointer;text-shadow:0 2px 0 #000}
 
-/* Ana Menü (Brawl tarzı) */
-#menu.bs{background:#0e1b45;display:block;padding:0;z-index:15}
-#menu .scene{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#3b6a9c 0,#1d3a6b 40%,#0e1b45 100%);overflow:hidden}
+/* === ANA MENÜ === */
+#menu.bs{position:fixed;inset:0;display:block;z-index:20;overflow:hidden}
+#menu .scene{position:absolute;inset:0;overflow:hidden}
 #menu .scene .bgArt{display:block;position:absolute;inset:0;width:100%;height:100%}
-#menu.bs .panel{position:absolute;inset:0;display:block;width:auto;height:auto;overflow:hidden;background:none;border:none;border-radius:0;padding:0}
-#menu .mTop{position:absolute;top:0;left:0;right:0;display:flex;align-items:flex-start;gap:8px;padding:max(6px,env(safe-area-inset-top)) 10px 0;z-index:4;pointer-events:none}
+#menu .mTop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:8px 12px;z-index:6;pointer-events:none}
 #menu .mTop>*{pointer-events:auto}
-#menu .profBtn{position:relative;display:flex;align-items:center;gap:8px;min-width:200px;background:#162a58;border:3px solid #0a1230;border-radius:0 0 14px 0;padding:4px 14px 4px 4px;color:#fff;cursor:pointer}
-#menu #avatarImg{width:52px;height:56px;object-fit:contain;background:#e8b660;border:3px solid #0a1230;border-radius:8px}
-#menu .hex{position:absolute;left:46px;top:0;min-width:36px;height:34px;padding:0 4px;display:flex;align-items:center;justify-content:center;gap:2px;font-size:13px;background:#2f7ff0;border:3px solid #0a1230;border-radius:8px}
-#menu .pn{margin-left:30px;font-size:16px}
-#menu .boxChip{margin-left:auto;background:#0c1740;border:3px solid #0a1230;border-radius:0 0 12px 12px;padding:6px 12px;color:#fff;font-size:16px}
+#menu .profBtn{position:relative;display:flex;align-items:center;gap:10px;min-width:190px;background:linear-gradient(180deg,#1e3468,#101d42);border:3px solid #0a1230;border-radius:14px;padding:4px 14px 4px 4px;color:#fff;box-shadow:0 4px 0 #0a1230;cursor:pointer}
+#menu #avatarImg{width:50px;height:50px;object-fit:cover;background:#f5c469;border:3px solid #0a1230;border-radius:10px}
+#menu .pn{font-size:17px;text-shadow:0 2px 0 #0a1230}
+#menu .trophyBox{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#1e3468,#101d42);border:3px solid #0a1230;border-radius:14px;padding:5px 14px;color:#ffd23c;font-size:18px;box-shadow:0 4px 0 #0a1230;text-shadow:0 2px 0 #0a1230}
+#menu .rankBadge{background:linear-gradient(180deg,#a855f7,#6b21a8);border:2px solid #0a1230;border-radius:8px;padding:2px 7px;color:#fff;font-size:13px}
+#menu .boxChip{margin-left:auto;background:linear-gradient(180deg,#1e3468,#101d42);border:3px solid #0a1230;border-radius:14px;padding:6px 12px;color:#fff;font-size:16px;box-shadow:0 4px 0 #0a1230}
 #menu .sys{display:flex;gap:6px}
-#menu .sq{min-width:48px;height:44px;border-radius:8px;background:#162a58;border:3px solid #0a1230;font-size:20px;color:#fff;cursor:pointer}
-#setPanel{position:absolute;top:56px;right:10px;z-index:6;width:240px;background:#162a58;border:3px solid #0a1230;border-radius:12px;padding:8px}
-#setPanel .mode{margin:4px 0;padding:8px;font-size:15px;background:#26427e}
-#menu .side{position:absolute;display:flex;flex-direction:column;gap:10px;z-index:3;top:22vh}
-#menu .sideL{left:8px}#menu .sideR{right:8px;top:18vh}
-#menu .sb{width:78px;min-height:58px;padding:4px;border-radius:10px;background:linear-gradient(#26427e,#162a58);border:3px solid #0a1230;font-size:12px;line-height:1.1;color:#fff;margin:0;cursor:pointer}
-#menu .stage{position:absolute;inset:0 100px 90px;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:44px;min-height:0}
-#menu h1{margin:0;font-size:clamp(26px,5.2vw,46px);font-style:italic;color:#ffb338;transform:skewX(-4deg);text-shadow:-2px -2px 0 #0a1230,2px -2px 0 #0a1230,-2px 2px 0 #0a1230,2px 2px 0 #0a1230}
-#menu .byline{margin:-2px 0 0;color:#fff;font-size:12px}
-.breedImg{display:block;flex:1 1 0;min-height:70px;max-height:42vh;width:auto;margin:4px auto;object-fit:contain;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
-#menu .bsInfo{margin:0;min-height:18px;font-size:13px;text-align:center}
-#menu #breeds{display:flex;gap:6px;max-width:100%;overflow-x:auto;padding:6px 4px;margin:2px 0}
-#menu .breed{flex:none;width:54px;height:48px;font-size:10px;line-height:1.05;padding:2px;border-radius:8px;background:#26427e;border:3px solid #0a1230;color:#fff;cursor:pointer}
-#menu .breed.sel{background:#ffd23c;color:#000}
-#menu .equip{height:40px;padding:0 22px;margin:2px 0;border-radius:8px;border:3px solid #0a1230;background:linear-gradient(#35d84a,#1f9a30);color:#fff;font-size:16px;cursor:pointer}
-#menu .mBottom{position:absolute;left:0;right:0;bottom:0;height:86px;display:flex;align-items:flex-end;gap:6px;padding:0 6px max(6px,env(safe-area-inset-bottom));z-index:4}
-#menu .navBtn{flex:none;width:76px;height:66px;background:linear-gradient(#22386e,#14244e);border:3px solid #0a1230;border-radius:10px 10px 0 0;color:#fff;font-size:24px;padding:0;cursor:pointer}
-#menu .navBtn span{display:block;font-size:11px}
-#menu .navBtn.active{color:#FFCC00;background:linear-gradient(#2f4f96,#1b3270)}
-#menu .modeBox{position:relative;flex:1;min-width:0;height:66px;margin-left:auto;display:flex;align-items:center;gap:10px;background:linear-gradient(#22386e,#14244e);border:3px solid #0a1230;border-radius:10px;padding:0 10px;color:#fff;cursor:pointer;text-align:left}
-#menu .modeBox small{display:block;font-size:12px}
-#menu .modeBox b{font-size:15px;color:#c9a0ff}
-#menu .playBtn{flex:none;width:min(32vw,250px);height:74px;margin:0;padding:0;background:linear-gradient(#ffe03c,#f0b010);border:4px solid #0a1230;border-radius:8px;color:#fff;font-size:clamp(24px,4.4vw,36px);text-shadow:-2px -2px 0 #0a1230,2px -2px 0 #0a1230,-2px 2px 0 #0a1230,2px 2px 0 #0a1230,0 3px 0 #0a1230;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18);cursor:pointer}
-#menu .playBtn small{display:block;font-size:12px;text-shadow:none;color:#3a2a00}
-@media (max-aspect-ratio:1/1),(max-width:700px){
-  #menu .profBtn{min-width:0}#menu .pn{display:none}
-  #menu .side{flex-direction:row;top:auto;bottom:94px;gap:6px}#menu .sideR{top:auto}
-  #menu .sb{width:64px;font-size:10px}
-  #menu .stage{inset:0 0 150px;padding-top:56px}
-  #menu .modeBox{display:none}#menu .navBtn{width:56px}#menu .playBtn{flex:1;width:auto}
+#menu .sq{min-width:46px;height:44px;border-radius:12px;background:linear-gradient(180deg,#26427e,#14244e);border:3px solid #0a1230;font-size:19px;color:#fff;box-shadow:0 4px 0 #0a1230;cursor:pointer}
+
+body:has(#menu:not(.hidden)) #wallet{top:10px;left:auto;right:210px;z-index:25}
+@media (max-width:860px){
+  body:has(#menu:not(.hidden)) #wallet{top:62px;left:12px;right:auto}
+  #menu .trophyBox{display:none}
 }
-body:has(#menu:not(.hidden)) #wallet{top:max(10px,env(safe-area-inset-top));left:226px;right:auto;z-index:20}
-@media (max-width:700px){body:has(#menu:not(.hidden)) #wallet{left:90px;top:60px}}
 
-#evPanel{position:absolute;left:min(8px,2vw);bottom:96px;z-index:8;display:flex;gap:10px;padding:10px;background:rgba(10,18,48,.92);border:3px solid #0a1230;border-radius:14px}
-#menu .evCard{position:relative;width:min(40vw,210px);padding:10px;border:3px solid #0a1230;border-radius:10px;color:#fff;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;cursor:pointer}
-#menu .evCard.c1{background:linear-gradient(#4aa0ff,#1b3fa0)}#menu .evCard.c2{background:linear-gradient(#ff6a3c,#a01020)}
-#menu .evCard i{font-style:normal;font-size:34px}
-#menu .evCard em{display:none;position:absolute;top:-10px;right:-6px;font-style:normal;font-size:11px;background:#ffd23c;color:#3a2a00;border:2px solid #0a1230;border-radius:8px;padding:0 7px}
-#menu .evCard.sel{outline:4px solid #ffd23c}#menu .evCard.sel em{display:block}
+/* Sol ve Sağ Yan Butonlar */
+#menu .side{position:absolute;display:flex;flex-direction:column;gap:10px;z-index:5;top:17vh}
+#menu .sideL{left:12px}#menu .sideR{right:12px}
+#menu .sb{width:84px;min-height:66px;padding:6px 4px;border-radius:14px;background:linear-gradient(180deg,#2c4c96,#162856);border:3px solid #0a1230;font-size:12px;line-height:1.15;color:#fff;box-shadow:0 5px 0 #0a1230,inset 0 2px 0 rgba(255,255,255,.25);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-shadow:0 2px 0 #0a1230;position:relative}
+#menu .sb:active{transform:translateY(3px);box-shadow:0 2px 0 #0a1230}
+#menu .sb .ico{font-size:24px;line-height:1}
+#menu .sb .badge{position:absolute;top:-7px;right:-7px;background:#22c55e;border:2px solid #0a1230;border-radius:999px;padding:1px 6px;font-size:11px;color:#fff}
 
-#fighters .panel{width:min(540px,94vw);padding:16px}
-#fgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin:10px 0}
-.fgCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border:3px solid #0a1230;border-radius:12px;background:rgba(0,0,0,.28);color:#fff;font-size:12px;cursor:pointer}
-.fgCard.sel{border-color:#FFCC00;background:rgba(255,204,0,.2)}
-.fgCard img{width:68px;height:68px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.12)}
-.fgCard.lock img{filter:grayscale(.85) brightness(.7)}
-.fgCard .lv{position:absolute;top:3px;right:3px;background:#FFCC00;color:#000;border-radius:8px;padding:0 5px;font-size:11px}
-.fgCard .lk{position:absolute;top:3px;left:3px;font-size:14px}
-#fgDetail{display:flex;gap:12px;align-items:center;text-align:left;background:rgba(0,0,0,.28);border-radius:12px;padding:10px;min-height:110px}
-#fgDetail img{width:104px;height:104px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.12);flex:none}
+/* Orta Sahne & Karakter Kartı */
+#menu .stage{position:absolute;inset:0 110px 92px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:34px;pointer-events:none}
+#menu .stage>*{pointer-events:auto}
+#menu h1{margin:0;font-size:clamp(30px,5vw,48px);font-style:italic;color:#ffb838;transform:skewX(-5deg);text-shadow:-3px -3px 0 #0a1230,3px -3px 0 #0a1230,-3px 3px 0 #0a1230,3px 3px 0 #0a1230,0 5px 0 #0a1230}
+#menu .byline{margin:-3px 0 4px;color:#fff;font-size:12px;text-shadow:0 2px 0 #0a1230}
+
+.charMeta{display:flex;align-items:center;gap:8px;background:rgba(10,18,48,.78);border:3px solid #0a1230;border-radius:14px;padding:4px 12px;margin-bottom:4px;box-shadow:0 4px 0 #0a1230}
+.cmRank{background:linear-gradient(180deg,#d946ef,#86198f);border:2px solid #0a1230;border-radius:8px;padding:2px 8px;font-size:12px;color:#fff}
+.cmTrophy{color:#ffd23c;font-size:15px}
+.cmLv{width:28px;height:28px;border-radius:50%;background:linear-gradient(180deg,#f43f5e,#9f1239);border:2px solid #0a1230;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+
+.heroWrap{position:relative;display:flex;align-items:center;justify-content:center;flex:1 1 0;min-height:110px;max-height:44vh;width:100%}
+.breedImg{height:100%;max-height:40vh;width:auto;max-width:75vw;object-fit:contain;border-radius:22px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.55));transition:transform .2s}
+.breedImg:hover{transform:scale(1.03)}
+.pedestal{position:absolute;bottom:4px;width:210px;height:38px;border-radius:50%;background:radial-gradient(ellipse at center,#94a3b8 0%,#475569 70%,#1e293b 100%);border:3px solid #0a1230;z-index:-1;box-shadow:0 6px 0 #0a1230}
+
+#menu .bsInfo{margin:4px 0;padding:4px 14px;background:rgba(10,18,48,.72);border:2px solid #0a1230;border-radius:999px;font-size:13px;color:#fff;text-align:center;max-width:90%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu .equip{height:40px;padding:0 24px;margin:4px 0;border-radius:12px;border:3px solid #0a1230;background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;font-size:16px;box-shadow:0 4px 0 #0a1230;cursor:pointer;text-shadow:0 2px 0 #0a1230}
+
+/* Alt Gezinme & Büyük Sarı OYNA Butonu */
+#menu .mBottom{position:absolute;left:0;right:0;bottom:0;height:88px;display:flex;align-items:flex-end;gap:8px;padding:0 10px max(8px,env(safe-area-inset-bottom));z-index:6}
+#menu .passBtn{flex:none;width:136px;height:72px;background:linear-gradient(180deg,#ffe03c,#f59e0b);border:3px solid #0a1230;border-radius:14px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;box-shadow:0 5px 0 #0a1230;cursor:pointer;text-shadow:-1px -1px 0 #0a1230,1px -1px 0 #0a1230,-1px 1px 0 #0a1230,1px 1px 0 #0a1230}
+#menu .passBtn b{font-size:15px}
+#menu .passBtn small{background:#0a1230;color:#ffd23c;padding:1px 8px;border-radius:999px;font-size:11px;margin-top:2px}
+#menu .navBtn{flex:none;width:74px;height:68px;background:linear-gradient(180deg,#2b488c,#15254d);border:3px solid #0a1230;border-radius:12px;color:#fff;font-size:24px;padding:0;box-shadow:0 5px 0 #0a1230;cursor:pointer;text-shadow:0 2px 0 #0a1230}
+#menu .navBtn span{display:block;font-size:11px;margin-top:2px}
+#menu .modeBox{flex:1;min-width:0;height:68px;margin-left:auto;display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,#263c73,#132042);border:3px solid #0a1230;border-radius:14px;padding:0 14px;color:#fff;box-shadow:0 5px 0 #0a1230;cursor:pointer;text-align:left}
+#menu .modeBox .mi{font-size:32px}
+#menu .modeBox small{display:block;font-size:11px;color:#ffd23c}
+#menu .modeBox b{display:block;font-size:17px;color:#fff;text-shadow:0 2px 0 #0a1230}
+#menu .modeBox span.sub{display:block;font-size:11px;color:#93c5fd}
+#menu .playBtn{flex:none;width:min(30vw,240px);height:76px;margin:0;padding:0;background:linear-gradient(180deg,#ffe64d,#f5a600);border:4px solid #0a1230;border-radius:14px;color:#fff;font-size:clamp(26px,4vw,36px);text-shadow:-2px -2px 0 #0a1230,2px -2px 0 #0a1230,-2px 2px 0 #0a1230,2px 2px 0 #0a1230,0 4px 0 #0a1230;box-shadow:0 6px 0 #0a1230,inset 0 4px 0 rgba(255,255,255,.5);cursor:pointer}
+#menu .playBtn small{display:block;font-size:13px;text-shadow:none;color:#3a2200;margin-top:-2px}
+#menu .playBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #0a1230}
+
+@media (max-width:740px){
+  #menu .passBtn{display:none}
+  #menu .modeBox{display:none}
+  #menu .navBtn{width:58px}
+  #menu .playBtn{flex:1;width:auto}
+  #menu .side{flex-direction:row;top:auto;bottom:96px}
+  #menu .sb{width:68px;min-height:54px;font-size:10px}
+  #menu .stage{inset:0 10px 156px}
+}
+
+/* === PANELLER & SAVAŞÇILAR IZGARASI === */
+.panel-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,12,34,.82);z-index:30}
+.panel{background:linear-gradient(180deg,#284688,#14244e);border:4px solid #0a1230;padding:20px;border-radius:20px;text-align:center;min-width:280px;max-width:94vw;max-height:92vh;overflow:auto;color:#fff;box-shadow:0 8px 0 #0a1230}
+.panel.wide{max-width:min(920px,95vw)}
+.panel h2,.panel h3,.panel p{margin:0 0 8px;color:#fff;text-shadow:0 2px 0 #0a1230}
+.wideBtn,.mode{display:block;width:100%;margin:8px 0;padding:12px;font-size:17px;border:3px solid #0a1230;border-radius:12px;color:#fff;background:linear-gradient(180deg,#3b82f6,#1d4ed8);box-shadow:0 4px 0 #0a1230;cursor:pointer;text-shadow:0 2px 0 #0a1230}
+.wideBtn.sec{background:linear-gradient(180deg,#64748b,#334155)}
+
+#fighters .panel{width:min(680px,95vw);padding:18px}
+#fgDetail{display:flex;gap:14px;align-items:center;text-align:left;background:rgba(10,18,48,.55);border:3px solid #0a1230;border-radius:16px;padding:12px;margin-bottom:12px}
+#fgDetail img{width:124px;height:124px;object-fit:contain;border-radius:14px;background:radial-gradient(circle,#3b6a9c,#162856);border:3px solid #0a1230;flex:none}
 #fgDetail .fgInfo{flex:1;min-width:0}
-#fgDetail h3{margin:0 0 4px;font-size:18px;color:#fff}
-#fgDetail .fgStat{font-size:13px;line-height:1.5;color:#fff}
-#fgDetail .fgDesc{font-size:12px;color:#dfe8ff;margin:4px 0}
-#fgUp{display:block;width:100%;margin-top:6px;padding:10px;border:3px solid #0a1230;border-radius:10px;background:#FFCC00;color:#000;cursor:pointer}
-#fgUp:disabled{background:#8a8f99;color:#333}
+#fgDetail h3{margin:0 0 4px;font-size:22px;color:#ffd23c}
+#fgDetail .fgStat{font-size:14px;line-height:1.45;color:#fff}
+#fgDetail .fgDesc{font-size:13px;color:#bfdbfe;margin:4px 0}
+.fgBtns{display:flex;gap:8px;margin-top:8px}
+.fgBtns button{flex:1;padding:10px;border:3px solid #0a1230;border-radius:10px;font-size:15px;cursor:pointer;box-shadow:0 3px 0 #0a1230}
+#fgSelBtn{background:linear-gradient(180deg,#4ade80,#16a34a);color:#fff;text-shadow:0 2px 0 #0a1230}
+#fgUp{background:linear-gradient(180deg,#fde047,#eab308);color:#0a1230}
+#fgUp:disabled,#fgSelBtn:disabled{background:#64748b;color:#cbd5e1;cursor:default}
 
-.questRow{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:12px;background:rgba(0,0,0,.28);margin:8px 0}
+#fgGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:10px;margin:10px 0}
+.fgCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border:3px solid #0a1230;border-radius:14px;background:linear-gradient(180deg,#1e3468,#101d42);color:#fff;font-size:13px;cursor:pointer;box-shadow:0 4px 0 #0a1230;transition:transform .1s}
+.fgCard:hover{transform:translateY(-2px)}
+.fgCard.sel{border-color:#ffd23c;box-shadow:0 0 0 3px #ffd23c,0 4px 0 #0a1230}
+.fgCard img{width:84px;height:84px;object-fit:contain;border-radius:10px;background:rgba(255,255,255,.08)}
+.fgCard.lock img{filter:grayscale(.85) brightness(.65)}
+.fgCard .lv{position:absolute;top:5px;right:5px;background:#ffd23c;color:#0a1230;border:2px solid #0a1230;border-radius:8px;padding:0 6px;font-size:11px}
+.fgCard .lk{position:absolute;top:5px;left:5px;font-size:14px}
+
+/* === MAĞAZA === */
+.shopLayout{display:flex;gap:16px;align-items:flex-start;text-align:left}
+.previewBox{flex:0 0 240px;background:rgba(10,18,48,.55);border:3px solid #0a1230;border-radius:16px;padding:10px;text-align:center}
+#previewCanvas{width:220px;height:260px;display:block;margin:0 auto}
+#shopList{flex:1;min-width:0;max-height:58vh;overflow:auto;padding-right:4px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px;margin-bottom:6px;background:rgba(10,18,48,.4);border:2px solid #0a1230;border-radius:12px;color:#fff;font-size:15px;cursor:pointer}
+.item button{padding:8px 14px;border:2px solid #0a1230;border-radius:10px;background:#ffd23c;color:#0a1230;cursor:pointer;white-space:nowrap}
+.item button.alt{background:#4ade80;color:#fff;text-shadow:0 1px 0 #0a1230}
+@media (max-width:640px){.shopLayout{flex-direction:column;align-items:stretch}.previewBox{flex-basis:auto}}
+
+/* === GÖREVLER & KUTU AÇMA === */
+.questRow{display:flex;gap:10px;align-items:center;text-align:left;padding:10px;border-radius:12px;background:rgba(10,18,48,.5);border:2px solid #0a1230;margin:8px 0}
 .qTxt{flex:1;min-width:0;font-size:14px}
-.qBar{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:4px}
-.qBar i{display:block;height:100%;background:#7CFF3B}
-.qBtn{padding:8px 12px;border:2px solid #0a1230;border-radius:10px;background:#FFCC00;color:#000;cursor:pointer}
-.qBtn:disabled{background:#888;color:#444}
-#questList{max-height:48vh;overflow:auto}
-.boxBar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.28)}
+.qBar{height:10px;border-radius:6px;background:#0a1230;overflow:hidden;margin-top:5px;border:1px solid rgba(255,255,255,.2)}
+.qBar i{display:block;height:100%;background:linear-gradient(90deg,#4ade80,#22c55e)}
+.qBtn{padding:8px 14px;border:2px solid #0a1230;border-radius:10px;background:#ffd23c;color:#0a1230;cursor:pointer}
+.qBtn:disabled{background:#475569;color:#94a3b8}
+.boxBar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:rgba(10,18,48,.55);border:2px solid #0a1230}
 .boxStage{position:relative;width:180px;height:180px;margin:8px auto;--rc:#FFCC00}
 .boxRays{position:absolute;inset:-20px;border-radius:50%;opacity:0;background:repeating-conic-gradient(from 0deg,var(--rc) 0 10deg,transparent 10deg 20deg);transition:opacity .4s}
 .boxRays.on{opacity:.9;animation:raySpin 4s linear infinite}
@@ -177,74 +194,92 @@ body:has(#menu:not(.hidden)) #wallet{top:max(10px,env(safe-area-inset-top));left
 .giftLid{position:absolute;left:-6px;top:-28px;width:144px;height:38px;border-radius:12px;background:linear-gradient(180deg,#ff7b8c,#f0203f);border:4px solid #0a1230;transition:transform .45s ease,opacity .4s}
 .giftLid.open{transform:translate(24px,-55px) rotate(-20deg);opacity:0}
 
-#bossBar{position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(420px,80vw);z-index:12;color:#fff;text-align:center;pointer-events:none}
-.bossTrack{height:14px;background:#300;border:2px solid #0a1230;border-radius:8px;overflow:hidden;margin-top:4px}
-.bossTrack i{display:block;height:100%;width:100%;background:linear-gradient(#ff5566,#8a0010)}
-#chatBtn{position:fixed;top:64px;left:8px;width:44px;height:44px;border-radius:50%;font-size:20px}
-#chat{position:fixed;top:116px;left:8px;width:min(280px,70vw);z-index:15;background:rgba(10,18,48,.82);border:2px solid #0a1230;border-radius:12px;padding:8px;color:#fff}
-#chatLog{max-height:140px;overflow-y:auto;font-size:13px;margin-bottom:6px}
-.chatRow{display:flex;gap:6px}
-.chatRow input{flex:1;min-width:0;padding:6px;border-radius:8px;border:none;font-size:14px}
-.chatRow button{padding:6px 10px;border:none;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}
+/* === ETKİNLİK SEÇİCİ & AYARLAR === */
+#evPanel{position:absolute;left:50%;transform:translateX(-50%);bottom:98px;z-index:12;display:flex;gap:12px;padding:12px;background:rgba(10,18,48,.95);border:4px solid #0a1230;border-radius:18px;box-shadow:0 8px 0 #0a1230}
+#menu .evCard{position:relative;width:min(42vw,220px);padding:12px;border:3px solid #0a1230;border-radius:14px;color:#fff;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center;cursor:pointer;text-shadow:0 2px 0 #0a1230}
+#menu .evCard.c1{background:linear-gradient(180deg,#3b8cff,#1b46b8)}
+#menu .evCard.c2{background:linear-gradient(180deg,#ff6a3c,#9e111b)}
+#menu .evCard i{font-style:normal;font-size:36px}
+#menu .evCard em{display:none;position:absolute;top:-10px;right:-6px;font-style:normal;font-size:11px;background:#ffd23c;color:#0a1230;border:2px solid #0a1230;border-radius:8px;padding:1px 8px;text-shadow:none}
+#menu .evCard.sel{outline:4px solid #ffd23c}#menu .evCard.sel em{display:block}
+#setPanel{position:absolute;top:60px;right:12px;z-index:15;width:250px;background:linear-gradient(180deg,#243f7d,#122044);border:3px solid #0a1230;border-radius:16px;padding:10px;box-shadow:0 6px 0 #0a1230}
+.codeRow{display:flex;gap:6px;margin:8px 0}
+.codeRow input,#nickIn,#nameIn,#joinCode{width:100%;box-sizing:border-box;padding:10px;border:3px solid #0a1230;border-radius:12px;font-size:16px;background:#fff;color:#0a1230}
+.codeRow button{padding:10px 14px;border:3px solid #0a1230;border-radius:12px;background:#ffd23c;color:#0a1230;cursor:pointer}
 
-#intro{position:fixed;inset:0;z-index:30;background:linear-gradient(rgba(10,18,48,.65),rgba(10,18,48,.9));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
-#introRow{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 12px}
-.ic{position:relative;width:clamp(96px,15vw,165px);height:clamp(130px,26vh,220px);border:3px solid #0a1230;border-radius:8px;overflow:hidden}
-.ic.blue{background:linear-gradient(160deg,#4aa0ff,#1b3fa0)}.ic.red{background:linear-gradient(160deg,#ff6a3c,#a01020)}
-.ic.me{outline:4px solid #ffd23c}
-.ic img{width:100%;height:calc(100% - 28px);object-fit:contain}
-.ic .in{position:absolute;left:0;right:0;bottom:0;height:28px;line-height:28px;background:#0a1230;text-align:center;font-size:14px}
-.introBar{margin-top:16px;display:flex;gap:24px;align-items:center;font-size:clamp(18px,3vw,28px)}
-.introCnt b{font-size:clamp(34px,6vw,58px);color:#ffd23c;margin-left:6px}
+/* === MAÇ BAŞI KARTLAR === */
+#intro{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 40%,rgba(28,52,108,.75),rgba(10,18,48,.94));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+#introRow{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:0 14px;max-width:1100px}
+.ic{position:relative;width:clamp(108px,15.5vw,176px);height:clamp(155px,30vh,248px);border:4px solid #0a1230;border-radius:12px;overflow:hidden;box-shadow:0 8px 0 #0a1230;display:flex;flex-direction:column;justify-content:space-between;animation:icPop .4s ease-out both}
+.ic.blue{background:linear-gradient(180deg,#3b8cff,#16389c)}
+.ic.red{background:linear-gradient(180deg,#ff6347,#99111e)}
+.ic.me{background:linear-gradient(180deg,#ffe047,#d97706);outline:4px solid #fff}
+.icTop{display:flex;justify-content:space-between;align-items:center;padding:4px 6px}
+.icRank{background:#7e22ce;border:2px solid #0a1230;border-radius:6px;padding:1px 6px;font-size:11px;color:#fff}
+.icMastery{background:#f59e0b;border:2px solid #0a1230;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:11px;color:#0a1230}
+.ic img{width:92%;height:calc(100% - 76px);margin:0 auto;object-fit:contain;filter:drop-shadow(0 5px 0 rgba(0,0,0,.4))}
+.icFoot{background:#0a1230;padding:5px 6px;text-align:left}
+.icFoot b{display:block;font-size:14px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icFoot small{display:block;font-size:11px;color:#ffd23c}
+@keyframes icPop{from{opacity:0;transform:translateY(30px) scale(.85)}}
+.introBar{margin-top:20px;display:flex;gap:36px;align-items:center;font-size:clamp(22px,3.4vw,34px);text-shadow:-2px -2px 0 #0a1230,2px -2px 0 #0a1230,-2px 2px 0 #0a1230,2px 2px 0 #0a1230}
+.introCnt b{font-size:clamp(40px,7vw,68px);color:#ffd23c;vertical-align:middle;margin-left:8px}
 
+/* === MAÇ SONU EKRANI === */
 #end.endScreen{display:block;background:#0a1230;overflow:hidden;color:#fff;z-index:35}
-#end .endBg{position:absolute;inset:0;background:linear-gradient(105deg,#2a6bd8 0 50%,#d8281c 50% 100%)}
-#endTitle{position:absolute;left:3vw;top:3vh;font-size:clamp(34px,7vw,64px);font-style:italic;z-index:2;text-shadow:-3px -3px 0 #0a1230,3px -3px 0 #0a1230,-3px 3px 0 #0a1230,3px 3px 0 #0a1230}
+#end .endBg{position:absolute;inset:0;background:linear-gradient(105deg,#2563eb 0 50%,#dc2626 50% 100%)}
+#endTitle{position:absolute;left:3vw;top:3vh;font-size:clamp(36px,7vw,66px);font-style:italic;z-index:2;text-shadow:-3px -3px 0 #0a1230,3px -3px 0 #0a1230,-3px 3px 0 #0a1230,3px 3px 0 #0a1230}
 #endTitle.win{color:#ffd23c}#endTitle.lose{color:#ff8a2a}#endTitle.draw{color:#fff}
-#end .endSub{position:absolute;left:3vw;top:calc(3vh + clamp(44px,9vw,84px));z-index:2;font-size:clamp(14px,2vw,18px)}
-.endTeam{position:absolute;top:24vh;bottom:20vh;display:flex;gap:6px;align-items:flex-end;z-index:2;left:2vw;width:47vw;justify-content:center}
+#end .endSub{position:absolute;left:3vw;top:calc(3vh + clamp(46px,9vw,86px));z-index:2;font-size:clamp(15px,2.2vw,20px);text-shadow:0 2px 0 #0a1230}
+.endTeam{position:absolute;top:24vh;bottom:20vh;display:flex;gap:8px;align-items:flex-end;z-index:2;left:2vw;width:47vw;justify-content:center}
 .endTeam.r{left:51vw}
-.ec{position:relative;flex:1;max-width:30%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(10,18,48,.35);border-radius:8px;overflow:hidden}
-.ec img{width:100%;flex:1;min-height:0;object-fit:contain}
-.ec .en{background:#0a1230;font-size:13px;padding:3px 5px;text-align:center}
-.ec .es{display:flex;justify-content:space-around;background:#16306f;font-size:12px;padding:4px 2px}
-.endTeam.r .es{background:#7a1020}
-.endBtns{position:absolute;right:2vw;bottom:3vh;display:flex;gap:10px;z-index:3}
-#end .endBtns button{width:auto;margin:0;min-width:130px;padding:12px 18px}
+.ec{position:relative;flex:1;max-width:30%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(10,18,48,.45);border:3px solid #0a1230;border-radius:12px;overflow:hidden}
+.ec img{width:100%;flex:1;min-height:0;object-fit:contain;padding:4px}
+.ec .en{background:#0a1230;font-size:14px;padding:4px;text-align:center}
+.ec .es{display:flex;justify-content:space-around;background:#1e3a8a;font-size:13px;padding:5px 2px}
+.endTeam.r .es{background:#881337}
+.endBtns{position:absolute;right:2vw;bottom:3vh;display:flex;gap:12px;z-index:3}
+#end .endBtns button{width:auto;margin:0;min-width:140px;padding:12px 22px;border:3px solid #0a1230;border-radius:12px;font-size:20px;color:#fff;cursor:pointer;box-shadow:0 5px 0 #0a1230}
+#replay{background:linear-gradient(180deg,#3b82f6,#1d4ed8)}
+#toMenu{background:linear-gradient(180deg,#4ade80,#16a34a)}
 
+/* === BOSS BAR & HİPNOZ EFEKTİ === */
+#bossBar{position:fixed;top:64px;left:50%;transform:translateX(-50%);width:min(420px,80vw);z-index:15;color:#fff;text-align:center;pointer-events:none;text-shadow:0 2px 0 #0a1230}
+.bossTrack{height:16px;background:#2a0808;border:3px solid #0a1230;border-radius:10px;overflow:hidden;margin-top:4px}
+.bossTrack i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ef4444,#b91c1c)}
 #hypnoFx{position:fixed;left:-50%;top:-50%;width:200%;height:200%;pointer-events:none;z-index:40;display:none;background:repeating-conic-gradient(from 0deg,rgba(255,79,208,.28) 0 12deg,rgba(79,240,255,0) 12deg 24deg);animation:hypnoSpin 4s linear infinite;mix-blend-mode:screen}
 #hypnoFx.on{display:block}
-#hypnoLbl{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:41;display:none;color:#ff8ae6;font-size:22px;pointer-events:none;text-shadow:0 2px 0 #000}
+#hypnoLbl{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:41;display:none;color:#ff8ae6;font-size:22px;pointer-events:none;text-shadow:0 2px 0 #0a1230}
 #hypnoFx.on+#hypnoLbl{display:block}
 @keyframes hypnoSpin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<div id="top"><span class="blue" id="scoreB">0</span><span id="timer">2:00</span><span class="red" id="scoreR">0</span></div>
+<div id="top"><span id="scoreB">0</span><span id="timer">⏱️ 2:00</span><span id="scoreR">0</span></div>
 <div id="msg"></div>
 <div id="emotes"></div>
+
 <div id="wallet">
   <div class="cur"><span id="wGold">0</span><div class="coin">🐾</div></div>
-  <div class="cur"><span id="wGems">0</span><small>💎</small></div>
+  <div class="cur"><span id="wGems">0</span><span class="gemIcon">💎</span></div>
 </div>
+
+<div id="hudConsumables" class="hidden">
+  <button id="bombBtn" class="cPill">💣 Bomba (0)</button>
+  <button id="hpPotionBtn" class="cPill">❤️ Can (0)</button>
+  <button id="potionBtn" class="cPill">🧪 Hız (0)</button>
+</div>
+<button id="quitBtn" class="hidden">🚪 Çık</button>
+<button id="rideBtn" class="hidden">🚀 Bin</button>
+
 <div id="joy"><div id="knob"></div></div>
 <button id="btnAb" class="btn icon" title="Yetenek">🐶</button>
 <button id="btnAtk" class="btn icon" title="Saldır">🐾</button>
 <button id="btnJump" class="btn icon" title="Zıpla">⬆️</button>
+<button id="flyUp" class="btn icon hidden">▲</button>
+<button id="flyDown" class="btn icon hidden">▼</button>
 
-<button id="flyUp" class="btn icon hidden" aria-label="Yukarı">▲</button>
-<button id="flyDown" class="btn icon hidden" aria-label="Aşağı">▼</button>
-<button id="rideBtn" class="hidden">🚀 Bin</button>
-<button id="quitBtn" class="hidden">🚪 Çık</button>
-<button id="bombBtn" class="hidden" aria-label="Bomba"></button>
-<button id="hpPotionBtn" class="hidden" aria-label="Can iksiri"></button>
-<button id="potionBtn" class="hidden" aria-label="Hız iksiri"></button>
-<button id="chatBtn" class="hidden" aria-label="Sohbet">💬</button>
-<div id="chat" class="hidden">
-  <div id="chatLog"></div>
-  <div class="chatRow"><input id="chatIn" maxlength="120" placeholder="Mesaj yaz..." autocomplete="off"><button id="chatSend">Gönder</button></div>
-</div>
-<div id="bossBar" class="hidden"><b>🐉 EJDER</b><div class="bossTrack"><i id="bossFill"></i></div></div>
+<div id="bossBar" class="hidden"><b>🐉 EJDER BOSS</b><div class="bossTrack"><i id="bossFill"></i></div></div>
 <div id="layoutBar">
   <button id="layoutBtn" class="hudBtn">✥ Düzen</button>
   <button id="layoutDone" class="hudBtn hidden">Bitti</button>
@@ -256,66 +291,124 @@ body:has(#menu:not(.hidden)) #wallet{top:max(10px,env(safe-area-inset-top));left
   <div class="scene" aria-hidden="true">
     <svg class="bgArt" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
       <defs>
-        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1440"/><stop offset=".6" stop-color="#2a5f9e"/><stop offset="1" stop-color="#6fb0c8"/></linearGradient>
-        <radialGradient id="mn"><stop offset="0" stop-color="#fff7d0"/><stop offset=".35" stop-color="#fff0a0" stop-opacity=".55"/><stop offset="1" stop-color="#fff0a0" stop-opacity="0"/></radialGradient>
-        <radialGradient id="lm"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1742"/><stop offset=".55" stop-color="#285c99"/><stop offset="1" stop-color="#5da3be"/></linearGradient>
+        <radialGradient id="mn"><stop offset="0" stop-color="#fff8d6"/><stop offset=".35" stop-color="#fff0a0" stop-opacity=".55"/><stop offset="1" stop-color="#fff0a0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="spot"><stop offset="0" stop-color="#fff3b8" stop-opacity=".42"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient>
       </defs>
       <rect width="1600" height="900" fill="url(#sk)"/>
-      <circle cx="1230" cy="170" r="190" fill="url(#mn)"/><circle cx="1230" cy="170" r="62" fill="#fff8d8"/>
-      <g fill="#fff" opacity=".8"><circle cx="160" cy="90" r="3"/><circle cx="420" cy="150" r="2"/><circle cx="640" cy="70" r="3"/><circle cx="880" cy="130" r="2"/><circle cx="1010" cy="60" r="3"/><circle cx="1450" cy="90" r="2"/></g>
-      <path d="M0 560 Q200 430 420 520 T820 500 T1250 520 T1600 450 V900 H0Z" fill="#1c4a6e"/>
-      <path d="M0 640 Q260 540 520 620 T1000 600 T1600 570 V900 H0Z" fill="#17594f"/>
-      <g fill="#0d3a38"><path d="M90 620l60-190 60 190z"/><path d="M170 640l50-150 50 150z"/><path d="M1330 630l70-210 70 210z"/><path d="M1430 650l55-160 55 160z"/></g>
-      <rect x="640" y="430" width="10" height="230" fill="#2b2f40"/><circle cx="645" cy="430" r="150" fill="url(#lm)"/><circle cx="645" cy="430" r="16" fill="#fff3b8"/>
-      <rect y="650" width="1600" height="250" fill="#1d7a46"/><rect y="650" width="1600" height="14" fill="#2fa85a"/>
+      <circle cx="1260" cy="175" r="190" fill="url(#mn)"/><circle cx="1260" cy="175" r="64" fill="#fff9db"/>
+      <g fill="#fff" opacity=".85"><circle cx="180" cy="95" r="3"/><circle cx="430" cy="150" r="2.5"/><circle cx="650" cy="75" r="3"/><circle cx="910" cy="125" r="2.5"/><circle cx="1040" cy="65" r="3"/></g>
+      <path d="M0 560 Q220 430 440 520 T840 500 T1260 520 T1600 450 V900 H0Z" fill="#1b4669"/>
+      <path d="M0 640 Q270 540 530 620 T1020 600 T1600 570 V900 H0Z" fill="#16564c"/>
+      <g fill="#0c3634"><path d="M85 620l65-195 65 195z"/><path d="M165 645l52-155 52 155z"/><path d="M1335 635l72-215 72 215z"/><path d="M1440 655l55-165 55 165z"/></g>
+      <polygon points="800,140 560,720 1040,720" fill="url(#spot)"/>
+      <rect x="520" y="430" width="11" height="235" fill="#262b3d"/><circle cx="525" cy="430" r="130" fill="url(#mn)"/><circle cx="525" cy="430" r="15" fill="#fff4bd"/>
+      <rect y="655" width="1600" height="245" fill="#237a45"/><rect y="655" width="1600" height="14" fill="#34b362"/>
+      <g fill="#b87a3e" stroke="#3a1f0a" stroke-width="4"><rect x="40" y="642" width="14" height="72"/><rect x="145" y="642" width="14" height="72"/><rect x="250" y="642" width="14" height="72"/><rect x="28" y="664" width="245" height="13"/><rect x="28" y="692" width="245" height="13"/></g>
+      <g fill="#b87a3e" stroke="#3a1f0a" stroke-width="4"><rect x="1325" y="642" width="14" height="72"/><rect x="1430" y="642" width="14" height="72"/><rect x="1535" y="642" width="14" height="72"/><rect x="1312" y="664" width="245" height="13"/><rect x="1312" y="692" width="245" height="13"/></g>
+      <g stroke="#3a0c0c" stroke-width="4"><path d="M310 705q0-52 29-52t29 52v42h-58z" fill="#e23b3b"/><rect x="302" y="744" width="74" height="14" rx="4" fill="#b02020"/><circle cx="339" cy="695" r="9" fill="#ffd23c" stroke="#7a4a00"/></g>
     </svg>
   </div>
-  <div class="panel">
-    <div class="mTop">
-      <button class="profBtn" id="nickBtn"><img id="avatarImg" alt=""><span class="hex">🏆<b id="trophyShow">0</b></span><span class="pn"><b id="nickShow"></b></span></button>
-      <span class="boxChip">📦 <b id="boxTop">0</b></span>
-      <div class="sys">
-        <button class="sq" id="onlineListBtn">🟢<b id="onlineCount">0</b></button>
-        <button class="sq" id="howBtn" aria-label="Nasıl oynanır?">❓</button>
-        <button class="sq" id="setBtn" aria-label="Ayarlar">⚙</button>
-      </div>
+
+  <div class="mTop">
+    <button class="profBtn" id="nickBtn"><img id="avatarImg" alt=""><span class="pn"><b id="nickShow">Harzem1903</b></span></button>
+    <div class="trophyBox"><span class="rankBadge">I</span><span>🏆 <b id="trophyShow">33,855</b></span></div>
+    <span class="boxChip">📦 <b id="boxTop">0</b></span>
+    <div class="sys">
+      <button class="sq" id="howBtn" title="Nasıl oynanır?">❓</button>
+      <button class="sq" id="setBtn" title="Ayarlar">☰</button>
     </div>
-    <div id="setPanel" class="hidden">
-      <button class="mode" id="sfxBtn">Ses: <b id="sfxShow"></b></button>
-      <button class="mode" id="musicBtn">Müzik: <b id="musicShow"></b></button>
-      <button class="mode" id="botDiffBtn">Bot: <b id="botDiffShow"></b></button>
-      <div class="codeRow"><input id="codeIn" placeholder="Kod gir" autocomplete="off"><button id="codeBtn">Kullan</button></div>
-      <p id="codeMsg"></p>
-    </div>
-    <aside class="side sideL">
-      <button class="mode sb" data-mode="1v1">Test:<br>1 vs bot</button>
-      <button class="mode sb" id="tailBtn">Kuyruk:<br><b id="tailShow"></b></button>
-      <button class="mode sb" id="fightersBtn">⚔️<br>Savaşçılar</button>
-    </aside>
-    <aside class="side sideR">
-      <button class="mode sb" id="freeBtn">🌌 Serbest alan</button>
-      <button class="mode sb" id="mapBtn">🗺️ Harita:<br><b id="mapShow"></b></button>
-    </aside>
-    <div id="evPanel" class="hidden">
-      <button class="evCard c1 sel" data-ev="3v3"><i>💠</i><b>ENERJİ KÜPÜ</b><span>3 vs 3 · 15 küpe ilk ulaşan kazanır</span><em>SEÇİLİ</em></button>
-      <button class="evCard c2" data-ev="boss"><i>👹</i><b>BOSS SAVAŞI</b><span>3 kişi dev Ejder bosa karşı · 10000 altın</span><em>SEÇİLİ</em></button>
-    </div>
-    <main class="stage">
-      <h1>DogGame</h1><p class="byline">by Harzem</p>
-      <img id="breedImg" class="breedImg" alt="">
-      <p id="breedInfo" class="bsInfo"></p>
-      <div id="breeds"></div>
-      <button id="breedBuy" class="equip hidden">🔓 Aç</button>
-    </main>
   </div>
+
+  <div id="setPanel" class="hidden">
+    <button class="mode" id="sfxBtn">Ses: <b id="sfxShow">Açık</b></button>
+    <button class="mode" id="botDiffBtn">Bot Zorluğu: <b id="botDiffShow">Orta</b></button>
+    <div class="codeRow"><input id="codeIn" placeholder="Kod gir (örn: harzem1903)" autocomplete="off"><button id="codeBtn">Kullan</button></div>
+    <p id="codeMsg" style="font-size:12px;color:#ffd23c"></p>
+  </div>
+
+  <aside class="side sideL">
+    <button class="sb" data-mode="1v1"><span class="ico">🤖</span><span>Test:<br>1 vs bot</span></button>
+    <button class="sb" id="tailBtn"><span class="ico">🐕</span><span>Kuyruk:<br><b id="tailShow">Kıvrık</b></span></button>
+    <button class="sb" id="fightersBtn"><span class="ico">🐾</span><span>SAVAŞÇILAR</span><span class="badge" id="fighterCountBadge">22</span></button>
+  </aside>
+
+  <aside class="side sideR">
+    <button class="sb" id="freeBtn"><span class="ico">⚔️</span><span>Serbest<br>Alan</span></button>
+    <button class="sb" id="mapBtn"><span class="ico">🗺️</span><span>Harita:<br><b id="mapShow">Gün Doğumu</b></span></button>
+    <button class="sb" id="newsBtn"><span class="ico">📰</span><span>HABERLER</span></button>
+    <button class="sb" id="friendsBtn"><span class="ico">😊</span><span>ARKADAŞLAR</span></button>
+  </aside>
+
+  <div id="evPanel" class="hidden">
+    <button class="evCard c1 sel" data-ev="3v3"><i>💠</i><b>ENERJİ KÜPÜ 3v3</b><span>15 enerji küpüne ilk ulaşan takım kazanır</span><em>SEÇİLİ</em></button>
+    <button class="evCard c2" data-ev="boss"><i>👹</i><b>BOSS SAVAŞI</b><span>3 savaşçı dev Ejder Boss'a karşı · 10000 Altın</span><em>SEÇİLİ</em></button>
+  </div>
+
+  <main class="stage">
+    <h1>DogGame</h1>
+    <p class="byline">by Harzem</p>
+    <div class="charMeta">
+      <span class="cmRank" id="heroRank">RANK 23</span>
+      <span class="cmTrophy">🏆 <b id="heroTrophy">624</b></span>
+      <span class="cmLv" id="heroLv">10</span>
+    </div>
+    <div class="heroWrap">
+      <img id="breedImg" class="breedImg" alt="">
+      <div class="pedestal"></div>
+    </div>
+    <p id="breedInfo" class="bsInfo"></p>
+    <button id="breedBuy" class="equip hidden">🔓 Aç</button>
+  </main>
+
   <footer class="mBottom">
-    <button class="navBtn active" id="navPlay">🎮<span>Oyna</span></button>
-    <button class="navBtn" id="navQuests">📜<span>Görevler</span></button>
-    <button class="navBtn" id="navShop">🛒<span>Mağaza</span></button>
+    <button class="passBtn" id="passBtn"><b>🎫 DOG PASS</b><small>XP 177/200</small></button>
+    <button class="navBtn" id="navQuests">📋<span>GÖREVLER</span></button>
+    <button class="navBtn" id="navShop">🏪<span>Mağaza</span></button>
     <button class="navBtn" id="navOnline">🌐<span>Online</span></button>
-    <button class="modeBox" id="evBtn"><span class="mi" id="evIcon">💠</span><div><small>ETKİNLİK</small><b id="evName">Enerji Küpü 3v3</b></div><span>▲</span></button>
+    <button class="modeBox" id="evBtn">
+      <span class="mi" id="evIcon">💠</span>
+      <div><small>ETKİNLİK</small><b id="evName">ENERJİ KÜPÜ 3v3</b><span class="sub" id="evSubMap">Harita: Gün Doğumu</span></div>
+      <span>▲</span>
+    </button>
     <button class="playBtn" data-mode="3v3">🐾 OYNA<small>3 vs 3</small></button>
   </footer>
+</div>
+
+<div id="fighters" class="panel-wrap hidden">
+  <div class="panel">
+    <h2>⚔️ Savaşçılar</h2>
+    <p id="fgWallet"></p>
+    <div id="fgDetail"></div>
+    <div id="fgGrid"></div>
+    <button class="wideBtn sec" id="fgClose">Kapat</button>
+  </div>
+</div>
+
+<div id="shop" class="panel-wrap hidden">
+  <div class="panel wide">
+    <h2>🏪 Mağaza</h2>
+    <p id="shopGold"></p>
+    <div class="shopLayout">
+      <div class="previewBox">
+        <canvas id="previewCanvas"></canvas>
+        <p id="previewName"></p>
+      </div>
+      <div id="shopList"></div>
+    </div>
+    <p id="shopMsg"></p>
+    <button class="wideBtn sec" id="shopClose">Geri</button>
+  </div>
+</div>
+
+<div id="quests" class="panel-wrap hidden">
+  <div class="panel">
+    <h2>📋 Görevler</h2>
+    <p>Her görev tamamlandığında 1 kutu kazanırsın.</p>
+    <div class="boxBar"><span>📦 Kutular: <b id="boxCount">0</b></span><button id="boxOpenBtn" class="qBtn">Kutu aç</button></div>
+    <div id="questList"></div>
+    <button class="wideBtn sec" id="questClose">Kapat</button>
+  </div>
 </div>
 
 <div id="boxPanel" class="panel-wrap hidden">
@@ -335,95 +428,38 @@ body:has(#menu:not(.hidden)) #wallet{top:max(10px,env(safe-area-inset-top));left
 
 <div id="howPanel" class="panel-wrap hidden">
   <div class="panel">
-    <h2>Nasıl oynanır?</h2>
-    <p><b>Amaç:</b> Enerji küplerini toplayarak takımına puan kazandır. 15 puana ilk ulaşan takım kazanır.</p>
-    <p><b>Hareket & Saldırı:</b> WASD veya sol joystick; Saldırı için sol tık / kırmızı buton, Yetenek için Boşluk / mavi buton, Zıpla için Shift / yeşil buton.</p>
-    <p><b>Boss Savaşı & Serbest Alan:</b> Etkinlik menüsünden Boss Savaşını seçerek dev Ejder'e karşı savaşabilir, sağ menüden Serbest Alana girebilirsin.</p>
-    <button class="wideBtn" id="howClose">Kapat</button>
-  </div>
-</div>
-
-<div id="fighters" class="panel-wrap hidden">
-  <div class="panel">
-    <h2>⚔️ Savaşçılar</h2>
-    <p id="fgWallet"></p>
-    <div id="fgDetail"></div>
-    <div id="fgGrid"></div>
-    <button id="fgClose">Kapat</button>
-  </div>
-</div>
-
-<div id="quests" class="panel-wrap hidden">
-  <div class="panel">
-    <h2>Görevler</h2>
-    <p>Her görev tamamlandığında 1 kutu kazanırsın.</p>
-    <div class="boxBar"><span>📦 Kutular: <b id="boxCount">0</b></span><button id="boxOpenBtn" class="qBtn">Kutu aç</button></div>
-    <div id="questList"></div>
-    <button id="questClose">Kapat</button>
-  </div>
-</div>
-
-<div id="shop" class="panel-wrap hidden">
-  <div class="panel wide">
-    <h2>Mağaza</h2>
-    <p id="shopGold"></p>
-    <div class="shopLayout">
-      <div class="previewBox">
-        <canvas id="previewCanvas"></canvas>
-        <p id="previewName"></p>
-      </div>
-      <div id="shopList"></div>
-    </div>
-    <p id="shopMsg"></p>
-    <button id="shopClose">Geri</button>
+    <h2>❓ Nasıl Oynanır?</h2>
+    <p><b>Amaç:</b> Haritadaki sandıkları kırıp enerji küplerini topla ve rakipleri yen. 15 puana ilk ulaşan takım kazanır!</p>
+    <p><b>Kontroller:</b> WASD veya sol mavi joystick ile hareket et. Turuncu pati butonu (sol tık) ile saldır, sarı buton (Boşluk) ile karakterine özel skilli kullan, mavi ok (Shift) ile zıpla.</p>
+    <p><b>Özel Karakterler:</b> 22 karakterin her birinin kendine özgü skilli (Shiba atılma, Husky uluma, HipnoHav ters kontrol hipnozu, Ejder ateş topu, Capybara taş savunma vb.) vardır.</p>
+    <button class="wideBtn sec" id="howClose">Kapat</button>
   </div>
 </div>
 
 <div id="nickPanel" class="panel-wrap hidden">
   <div class="panel">
-    <h2>Kullanıcı adın</h2>
+    <h2>Kullanıcı Adın</h2>
     <input id="nickIn" maxlength="16" placeholder="Adın">
     <button class="wideBtn" id="nickSave">Kaydet</button>
-    <button id="nickClose">Vazgeç</button>
+    <button class="wideBtn sec" id="nickClose">Vazgeç</button>
   </div>
 </div>
 
 <div id="lobby" class="panel-wrap hidden">
   <div class="panel">
-    <h2>🌐 Online oyun</h2>
-    <div id="lobbyStart">
-      <label for="nameIn">Adın</label>
-      <input id="nameIn" maxlength="16" placeholder="Adın">
-      <button class="wideBtn" id="createBtn">Oda oluştur</button>
-      <label for="joinCode">Davet kodu ile katıl</label>
-      <div class="codeRow"><input id="joinCode" maxlength="5" placeholder="Kod" autocomplete="off"><button id="joinBtn">Katıl</button></div>
-    </div>
-    <div id="lobbyRoom" class="hidden">
-      <p>Davet kodu: <b id="roomCode" class="code5"></b></p>
-      <p>Takımın:
-        <button class="teamBtn" data-team="blue">Mavi</button>
-        <button class="teamBtn" data-team="red">Kırmızı</button>
-      </p>
-      <label for="breedSel">Köpeğin</label>
-      <select id="breedSel"></select>
-      <div id="roster"></div>
-      <button class="wideBtn" id="startBtn">Maçı başlat</button>
-      <button class="wideBtn" id="startBossBtn" style="background:#8B0000">👹 Boss savaşını başlat</button>
-      <p id="lobbyMsg"></p>
-      <button id="leaveBtn">Odadan ayrıl</button>
-    </div>
-    <button id="lobbyClose">⬅ Geri</button>
+    <h2>🌐 Online Oyun</h2>
+    <p>Arkadaşlarınla oda kodu oluşturarak veya mevcut odaya katılarak oyna.</p>
+    <input id="joinCode" maxlength="5" placeholder="5 Haneli Oda Kodu">
+    <button class="wideBtn" id="joinBtn">Odaya Katıl</button>
+    <button class="wideBtn sec" id="lobbyClose">⬅ Geri</button>
   </div>
 </div>
 
-<div id="onlinePanel" class="panel-wrap hidden">
-  <div class="panel">
-    <h2>🟢 Çevrimiçi oyuncular (<span id="onlinePanelCount">0</span>)</h2>
-    <h3>🎮 Maçta</h3>
-    <div id="onlineInGame"></div>
-    <h3>🏠 Menüde / lobide</h3>
-    <div id="onlineLobby"></div>
-    <button class="wideBtn" id="onlineListClose">⬅ Geri</button>
+<div id="intro" class="hidden">
+  <div id="introRow"></div>
+  <div class="introBar">
+    <span>Takımlar karşı karşıya!</span>
+    <span class="introCnt">Maçın başlamasına: <b id="introNum">3</b></span>
   </div>
 </div>
 
@@ -436,17 +472,11 @@ body:has(#menu:not(.hidden)) #wallet{top:max(10px,env(safe-area-inset-top));left
   <div class="endBtns"><button id="replay">TEKRAR</button><button id="toMenu">DEVAM</button></div>
 </div>
 
-<div id="intro" class="hidden">
-  <div id="introRow"></div>
-  <div class="introBar"><span>Takımlar karşı karşıya!</span><span class="introCnt">Maçın başlamasına: <b id="introNum">3</b></span></div>
-</div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
-const MUSIC_SRC = "music.mp3";
 const $ = id => document.getElementById(id);
 const TEAM = { blue: 0x2f7ff0, red: 0xe83030 };
-const AX = 120, AZ = 80, SPEED = 10, MATCH_TIME = 120, WIN_SCORE = 15, WIN_GOLD = 1000;
+const AX = 120, AZ = 80, SPEED = 10.5, MATCH_TIME = 120, WIN_SCORE = 15, WIN_GOLD = 1000;
 let BX = AX, BZ = AZ;
 const BOSS_TIME = 180, BOSS_REWARD_GOLD = 10000, BOSS_REWARD_GEMS = 10;
 
@@ -459,10 +489,6 @@ const BOT_LEVELS = [
 let botLevel = 1;
 try { const v = parseInt(localStorage.getItem('doggame_botlvl'), 10); if (v >= 0 && v < BOT_LEVELS.length) botLevel = v; } catch (e) {}
 
-let online = false, isHost = true, myId = 'local', hostId = 'local';
-function sendNet(type, payload, targetId) {
-  if (online && typeof window.onDogNetSend === 'function') window.onDogNetSend(type, payload, targetId);
-}
 function mulberry(seed) {
   let a = seed >>> 0;
   return () => {
@@ -473,22 +499,22 @@ function mulberry(seed) {
   };
 }
 
-// ---------- Kayıt ----------
-const SAVE_KEY = 'doggame_save_v1';
-let save = { gold: 0, gems: 0, owned: [], unlocked: [], codes: [], boxes: 0, potions: 0, hpPotions: 0, bombs: 0, levels: {}, equip: { hat: null, outfit: null, face: null, acc: null, trail: null, fur: null, ribbon: null } };
+// ---------- Kayıt ve Ekonomi ----------
+const SAVE_KEY = 'doggame_save_v2';
+let save = {
+  gold: 2500, gems: 150, trophies: 33855, owned: [], unlocked: [], codes: [],
+  boxes: 2, potions: 3, hpPotions: 3, bombs: 3, levels: {},
+  equip: { hat: null, outfit: null, face: null, acc: null, trail: null }
+};
 try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s) save = Object.assign(save, s); } catch (e) {}
-save.equip = Object.assign({ hat: null, outfit: null, face: null, acc: null, trail: null, fur: null, ribbon: null }, save.equip);
-save.owned = (save.owned || []).filter(x => !['speedpotion', 'healpotion', 'bomb'].includes(x));
-if (!save.welcomed) { save.gems += 100; save.gold += 1000; save.welcomed = true; }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 persist();
 
-// ---------- Mağaza & Kodlar ----------
+// ---------- Mağaza & Promosyon Kodları ----------
 const SHOP = [
   { id: 'sun', type: 'face', name: 'Güneş gözlüğü', price: 8, cur: 'gem', color: 0x111111, icon: '😎', desc: 'Havalı siyah güneş gözlüğü.' },
   { id: 'glasses', type: 'face', name: 'Yuvarlak gözlük', price: 5, cur: 'gem', color: 0x8B5A2B, icon: '🤓', desc: 'Klasik yuvarlak çerçeveli gözlük.' },
   { id: 'patch', type: 'face', name: 'Korsan göz bandı', price: 12, cur: 'gem', color: 0x222222, icon: '🏴‍☠️', desc: 'Bir gözü kapatan korsan bandı.' },
-  { id: 'dealwithit', type: 'face', name: 'Deal with it gözlüğü', price: 0, cur: 'gem', secret: true, color: 0x111111, icon: '😎', desc: 'Kodla kazanılan efsanevi gözlük.' },
   { id: 'headphones', type: 'acc', name: 'Kulaklık', price: 15, cur: 'gem', color: 0xE63946, icon: '🎧', desc: 'Başına takılan kırmızı kulaklık.' },
   { id: 'bowtie', type: 'acc', name: 'Papyon', price: 6, cur: 'gem', color: 0x2A2A7A, icon: '🎀', desc: 'Boynuna takılan lacivert papyon.' },
   { id: 'medal', type: 'acc', name: 'Altın madalya', price: 25, cur: 'gem', color: 0xFFC93C, icon: '🏅', desc: 'Göğsüne asılı kırmızı şeritli madalya.' },
@@ -496,32 +522,26 @@ const SHOP = [
   { id: 'cap', type: 'hat', name: 'Kırmızı şapka', price: 500, cur: 'gold', color: 0xD7263D, icon: '🧢', desc: 'Siperli beyzbol şapkası.' },
   { id: 'crown', type: 'hat', name: 'Altın taç', price: 1000, cur: 'gold', color: 0xFFC93C, icon: '👑', desc: 'Kral olduğunu gösterir.' },
   { id: 'halo', type: 'hat', name: 'Melek halesi', price: 1500, cur: 'gold', color: 0xFFD34D, icon: '😇', desc: 'Başının üstünde parlayan halka.' },
-  { id: 'turkeyhat', type: 'hat', name: 'Türkiye şapkası', price: 0, cur: 'gem', secret: true, color: 0xE30A17, icon: '🇹🇷', desc: 'Ay yıldızlı Türk bayrağı şapkası.' },
   { id: 'scarf', type: 'outfit', name: 'Kırmızı atkı', price: 400, cur: 'gold', color: 0xD7263D, icon: '🧣', desc: 'Yumuşak kırmızı atkı.' },
   { id: 'backpack', type: 'outfit', name: 'Sırt çantası', price: 600, cur: 'gold', color: 0xD94F00, icon: '🎒', desc: 'Ön cepli sırt çantası.' },
   { id: 'cape', type: 'outfit', name: 'Mor pelerin', price: 900, cur: 'gold', color: 0x8E44AD, icon: '🦸', desc: 'Rüzgarda dalgalanan mor pelerin.' },
-  { id: 'trail', type: 'trail', name: 'Pati izi', price: 20, cur: 'gem', color: 0x7A4A24, icon: '🐾', desc: 'Yürürken arkanda pati izi bırakır.' },
-  { id: 'rainbowtrail', type: 'trail', name: 'Gökkuşağı pati izi', price: 0, cur: 'gem', secret: true, color: 0xff6fb5, icon: '🌈', desc: 'Her iz gökkuşağı renginde yanar.' },
-  { id: 'rainbowribbon', type: 'ribbon', name: 'Gökkuşağı iz', price: 0, cur: 'gem', secret: true, color: 0xff6fb5, icon: '🌈', desc: 'Arkasından gökkuşağı iz çıkar.' },
-  { id: 'healpotion', type: 'potion', name: 'Can iksiri', price: 10, cur: 'gem', icon: '❤️‍🩹', desc: 'Canını anında tamamen doldurur.' },
-  { id: 'bomb', type: 'potion', name: 'Bomba', price: 10, cur: 'gem', icon: '💣', desc: 'Fırlatılınca alan hasarı verir.' },
-  { id: 'speedpotion', type: 'potion', name: 'Hız iksiri', price: 7, cur: 'gem', icon: '🧪', desc: '5 saniye çok hızlı koşmanı sağlar.' }
+  { id: 'healpotion', type: 'potion', name: 'Can iksiri', price: 10, cur: 'gem', icon: '❤️‍🩹', desc: 'Maç içinde canını anında tamamen doldurur.' },
+  { id: 'bomb', type: 'potion', name: 'Bomba', price: 10, cur: 'gem', icon: '💣', desc: 'Maç içinde fırlatılınca alan hasarı verir.' },
+  { id: 'speedpotion', type: 'potion', name: 'Hız iksiri', price: 7, cur: 'gem', icon: '🧪', desc: 'Maç içinde 5 saniye süper hız verir.' }
 ];
 const EMOTES = [
   { id: 'e_laugh', emoji: '😂' }, { id: 'e_angry', emoji: '😡' }, { id: 'e_cry', emoji: '😭' },
   { id: 'e_thumb', emoji: '👍' }, { id: 'e_fire', emoji: '🔥' }, { id: 'e_skull', emoji: '💀' }
 ];
-EMOTES.forEach(e => SHOP.push({ id: e.id, type: 'emote', name: e.emoji + ' emoji', price: 150, cur: 'gold', icon: e.emoji, desc: 'Savaşta bu emojiyi gösterebilirsin.' }));
 const ITEM = Object.fromEntries(SHOP.map(i => [i.id, i]));
 let tryOn = null;
 
 const CODES = {
   harzem1903: { gems: 25, label: '25 elmas' },
   havhav: { gold: 1500, gems: 15, label: '1500 altın ve 15 elmas' },
-  op: { items: ['turkeyhat', 'rainbowtrail', 'rainbowribbon'], label: 'Türkiye şapkası, gökkuşağı pati ve şerit izi' },
-  dealwithit: { item: 'dealwithit', label: 'Deal with it gözlüğü' },
   siyahbeyaz: { unlock: 'collie', label: 'Border Collie karakteri' },
-  electrohav: { unlock: 'electrohav', label: 'ElectroHav karakteri' }
+  electrohav: { unlock: 'electrohav', label: 'ElectroHav karakteri' },
+  hepsi: { unlockAll: true, label: 'Tüm karakterlerin kilidi açıldı!' }
 };
 function redeem(raw) {
   const key = raw.trim().toLowerCase();
@@ -532,36 +552,37 @@ function redeem(raw) {
   if (c.gold) save.gold += c.gold;
   if (c.gems) save.gems += c.gems;
   if (c.unlock && !save.unlocked.includes(c.unlock)) save.unlocked.push(c.unlock);
-  for (const it of (c.items || [c.item])) if (it && !save.owned.includes(it)) save.owned.push(it);
+  if (c.unlockAll) save.unlocked = Object.keys(BREEDS);
   persist(); updateWallet(); refreshBreedUI();
   return 'Kazanıldı: ' + c.label;
 }
 
-// ---------- Karakterler ----------
+// ---------- 22 Karakter Tanımı ve Özel Tasarım Detayları ----------
 const BREEDS = {
-  shiba:      { name: 'Shiba',         fur: 0xE7A564, cream: 0xFFF4E3, leg: 0xC98244, len: 1.3,  legL: 1.0,  head: 1.0,  ears: 'up',     hp: 6000, atk: 550, ab: 4000, spd: 1.0,  abil: 'Hızlı atılma', desc: 'Yönüne hızla atılır ve geçtiği düşmanlara vurur.' },
-  husky:      { name: 'Husky',         fur: 0x9AA3AE, cream: 0xFFFFFF, leg: 0x6E7782, len: 1.35, legL: 1.0,  head: 1.05, ears: 'tall',   hp: 6000, atk: 650, ab: 3500, spd: 1.0,  abil: 'Uluma', desc: 'Yakındaki düşmanları sersemletir ve hasar verir.' },
-  corgi:      { name: 'Corgi',         fur: 0xD9893F, cream: 0xFFF4E3, leg: 0xB06A2A, len: 1.6,  legL: 0.65, head: 1.05, ears: 'tall',   hp: 5500, atk: 500, ab: 4000, spd: 1.15, abil: 'Sıçrama', desc: 'Yukarı sıçrar, inişte çevresine hasar verir.' },
-  dachshund:  { name: 'Dachshund',     fur: 0x8B5A2B, cream: 0xE8C9A0, leg: 0x6B4220, len: 1.9,  legL: 0.65, head: 0.95, ears: 'floppy', hp: 7000, atk: 500, ab: 3500, spd: 0.9,  abil: 'Kabuk', desc: 'Kısa süre kalkan açar ve hasara karşı korunur.' },
-  golden:     { name: 'Golden',        fur: 0xE8B84A, cream: 0xFFF0C0, leg: 0xC9962F, len: 1.3,  legL: 1.0,  head: 1.0,  ears: 'floppy', hp: 6500, atk: 550, ab: 4000, spd: 1.0,  abil: 'Şifa', desc: 'Canının bir kısmını anında yeniler.' },
-  pug:        { name: 'Pug',           fur: 0xC8A878, cream: 0x3A2A1E, leg: 0xA8895A, len: 1.1,  legL: 0.9,  head: 0.9,  ears: 'floppy', hp: 6000, atk: 450, ab: 4500, spd: 0.95, abil: 'Çığlık', desc: 'Çevredeki düşmanları kısa süre sersemletir.' },
-  bulldog:    { name: 'Bulldog',       fur: 0xE9C8A0, cream: 0xFFFFFF, leg: 0xC89A72, len: 0.95, legL: 0.7,  head: 1.2,  ears: 'floppy', hp: 7500, atk: 600, ab: 3800, spd: 0.85, abil: 'Kafa çarpması', desc: 'Yakındaki düşmanlara çarpar ve sersemletir.' },
-  beagle:     { name: 'Beagle',        fur: 0xA8672F, cream: 0xFFF8EE, leg: 0x6B4220, len: 1.25, legL: 0.95, head: 1.0,  ears: 'floppy', hp: 6000, atk: 520, ab: 4000, spd: 1.1,  abil: 'Koku takibi', desc: 'Kısa süre hızlanır ve can yeniler.' },
-  poodle:     { name: 'Poodle',        fur: 0xF5F5F5, cream: 0xFFFFFF, leg: 0xDADADA, len: 1.15, legL: 1.15, head: 1.0,  ears: 'floppy', hp: 5800, atk: 520, ab: 4200, spd: 1.05, abil: 'Kabarık sıçrama', desc: 'Etrafına sıçrar; yakındakilere hasar verir ve sersemletir.' },
-  doberman:   { name: 'Doberman',      fur: 0x2B2B2B, cream: 0x8A5A2B, leg: 0x1A1A1A, len: 1.45, legL: 1.15, head: 1.05, ears: 'tall',   hp: 6200, atk: 630, ab: 3600, spd: 1.1,  abil: 'Ağır darbe', desc: 'Sonraki vuruşu 3 kat hasarla yapar.' },
-  collie:     { name: 'Border Collie', fur: 0x2B2B2B, cream: 0xFFFFFF, leg: 0x2B2B2B, len: 1.35, legL: 1.05, head: 1.0,  ears: 'tall',   hp: 5800, atk: 560, ab: 4000, spd: 1.2,  abil: 'Hız patlaması', desc: 'Uzun süre çok hızlı koşar.' },
-  technohav:  { name: 'TechnoHav',     fur: 0x9AA8B8, cream: 0x2A2F38, leg: 0x5C6670, len: 1.25, legL: 1.0,  head: 1.05, ears: 'tall',   hp: 6500, atk: 600, ab: 4500, spd: 0.95, abil: 'Robotik ışın', desc: 'Önündeki çizgide lazer ışını atar ve sersemletir.', robot: true },
-  pianist:    { name: 'PiyanistHav',   fur: 0x1A1A1A, cream: 0xFFFFFF, leg: 0x111111, len: 1.3,  legL: 1.0,  head: 1.0,  ears: 'tall',   hp: 6000, atk: 520, ab: 4000, spd: 0.95, abil: 'Piyano düşürme', desc: 'Kalkan delen ağır piyano etkisiyle alan hasarı verir.' },
-  buyucu:     { name: 'BüyücüHav',     fur: 0x7B3FBF, cream: 0xE9D8FF, leg: 0x3B1F5C, len: 1.2,  legL: 1.0,  head: 1.0,  ears: 'floppy', hp: 5600, atk: 480, ab: 4000, spd: 1.05, abil: 'Görünmezlik', desc: '8 saniye görünmez olur; botlar onu hedefleyemez.', wizard: true },
-  annoying:   { name: 'Annoying Dog',  fur: 0xF4F1EA, cream: 0xFFFFFF, leg: 0xE2DCCB, len: 1.25, legL: 0.9,  head: 1.05, ears: 'floppy', hp: 6000, atk: 500, ab: 4000, spd: 0.95, abil: 'Sinir bozucu havlama', desc: 'Yakındaki rakipleri 8 saniye yavaşlatır ve hasar verir.' },
-  fox:        { name: 'Ateşli Tilki',  fur: 0xE8702A, cream: 0xFFFFFF, leg: 0x2B1A10, len: 1.3,  legL: 0.95, head: 1.0,  ears: 'tall',   hp: 6800, atk: 650, ab: 4800, spd: 1.18, abil: 'Ateş topu', desc: 'Geniş alanı yakar ve 6 saniye boyunca yanık hasarı verir.', tail: 'fox' },
-  electrohav: { name: 'ElectroHav',    fur: 0x2F7DFF, cream: 0xDDF1FF, leg: 0x1A3E9A, len: 1.25, legL: 1.0,  head: 1.0,  ears: 'tall',   hp: 5800, atk: 540, ab: 4000, spd: 1.12, abil: 'Şimşek', desc: '8 birimlik alana şimşek indirir ve 5 saniye yıldırım hasarı verir.', electro: true, tail: 'bolt' },
-  ejder:      { name: 'Ejder',         fur: 0xC0392B, cream: 0xF2C14E, leg: 0x7A1712, len: 1.4,  legL: 1.0,  head: 1.1,  ears: 'tall',   hp: 6800, atk: 620, ab: 5000, spd: 1.0,  abil: 'Ejder alevi', desc: 'Uzun menzilli dev alev dalgasıyla hattaki düşmanları vurur.', dragon: true, tail: 'dragon' },
-  rainbowhav: { name: 'HipnoHav',      fur: 0x5B2EA6, cream: 0xCDB4FF, leg: 0x2A1660, len: 1.25, legL: 1.0,  head: 1.0,  ears: 'tall',   hp: 6200, atk: 540, ab: 0,    spd: 1.05, abil: 'Hipnoz', desc: '19 birimlik alandaki rakipleri 12 saniye hipnotize eder.', hipnoHav: true, tail: 'curl' },
-  rockerhav:  { name: 'RockerHav',     fur: 0x8E949E, cream: 0xE6E8EC, leg: 0x2A2D33, len: 1.25, legL: 1.0,  head: 1.0,  ears: 'floppy', hp: 6000, atk: 540, ab: 4000, spd: 1.0,  abil: 'Gitar solosu', desc: '5 saniye gitar çalar; 12 birimlik alandakilere hasar ve sersemletme verir.', rocker: true },
-  egghav:     { name: 'YumurtaHav',    fur: 0xEAC8D2, cream: 0xFFF6F2, leg: 0xF4EFEA, len: 1.0,  legL: 0.6,  head: 1.0,  ears: 'up',     hp: 6600, atk: 500, ab: 0,    spd: 0.95, abil: 'Hipnoz dansı', desc: '7 saniye dans ederek 16 birimlik alandaki düşmanları hipnotize eder.', egg: true, tail: 'curl' },
-  capybara:   { name: 'Capybara',      fur: 0x94623F, cream: 0xCBA574, leg: 0x7A4B2D, len: 1.3,  legL: 0.65, head: 1.1,  ears: 'up',     hp: 8200, atk: 520, ab: 0,    spd: 0.88, abil: 'Taş gibi sakin', desc: '7 saniye hasar/etki bağışıklığı kazanır (ilk 5 sn hareketsiz).', capy: true }
+  shiba:      { name: 'Shiba',         title: 'Yıldız Oyuncu',    fur: 0xF29F38, cream: 0xFFF4E3, leg: 0xD97B24, hoodie: 0xFF8C1A, len: 1.3,  legL: 1.0,  head: 1.02, ears: 'up',     hp: 8400, atk: 770, ab: 5600, spd: 1.05, abil: 'Hızlı atılma', desc: 'Yönüne hızla atılır ve geçtiği düşmanlara vurur.' },
+  husky:      { name: 'Husky',         title: 'Fırtına Koşucusu', fur: 0x8E9BA8, cream: 0xFFFFFF, leg: 0x64748B, visor: 0x38BDF8,  len: 1.35, legL: 1.0,  head: 1.05, ears: 'tall',   hp: 7600, atk: 720, ab: 4600, spd: 1.08, abil: 'Uluma', desc: 'Yakındaki düşmanları sersemletir ve hasar verir.' },
+  corgi:      { name: 'Corgi',         title: 'Küçük Kahraman',   fur: 0xE68A3E, cream: 0xFFF4E3, leg: 0xB86222, scarf: 0xDC2626,  len: 1.55, legL: 0.65, head: 1.06, ears: 'tall',   hp: 7200, atk: 680, ab: 4800, spd: 1.15, abil: 'Sıçrama', desc: 'Yukarı sıçrar, inişte çevresine hasar verir.' },
+  dachshund:  { name: 'Dachshund',     title: 'Uzun Muhafız',     fur: 0x8B5A2B, cream: 0xE8C9A0, leg: 0x6B4220, len: 1.85, legL: 0.65, head: 0.95, ears: 'floppy', hp: 8800, atk: 640, ab: 4200, spd: 0.92, abil: 'Kabuk', desc: 'Kısa süre kalkan açar ve hasara karşı korunur.' },
+  golden:     { name: 'Golden',        title: 'Altın Dost',       fur: 0xF2C14E, cream: 0xFFF5D6, leg: 0xD49B2A, gloves: 0xDC2626, len: 1.3,  legL: 1.0,  head: 1.02, ears: 'floppy', hp: 8200, atk: 700, ab: 4800, spd: 1.02, abil: 'Şifa', desc: 'Canının bir kısmını anında yeniler.' },
+  pug:        { name: 'Pug',           title: 'Minik Fırtına',    fur: 0xC8A878, cream: 0x3A2A1E, leg: 0xA8895A, len: 1.1,  legL: 0.9,  head: 0.95, ears: 'floppy', hp: 7800, atk: 620, ab: 5100, spd: 0.96, abil: 'Çığlık', desc: 'Çevredeki düşmanları kısa süre sersemletir.' },
+  bulldog:    { name: 'Bulldog',       title: 'Ağır Siklet',      fur: 0xE9C8A0, cream: 0xFFFFFF, leg: 0xC89A72, len: 1.0,  legL: 0.7,  head: 1.2,  ears: 'floppy', hp: 9400, atk: 760, ab: 4500, spd: 0.88, abil: 'Kafa çarpması', desc: 'Yakındaki düşmanlara çarpar ve sersemletir.' },
+  beagle:     { name: 'Beagle',        title: 'İz Sürücü',        fur: 0xA8672F, cream: 0xFFF8EE, leg: 0x6B4220, len: 1.25, legL: 0.95, head: 1.0,  ears: 'floppy', hp: 7600, atk: 670, ab: 4700, spd: 1.12, abil: 'Koku takibi', desc: 'Kısa süre hızlanır ve can yeniler.' },
+  poodle:     { name: 'Poodle',        title: 'Kabarık Yıldız',   fur: 0xF8FAFC, cream: 0xFFFFFF, leg: 0xE2E8F0, len: 1.15, legL: 1.15, head: 1.0,  ears: 'floppy', hp: 7400, atk: 660, ab: 4900, spd: 1.06, abil: 'Kabarık sıçrama', desc: 'Etrafına sıçrar; yakındakilere hasar verir ve sersemletir.' },
+  doberman:   { name: 'Doberman',      title: 'Gölge Bekçisi',    fur: 0x262626, cream: 0x9A6332, leg: 0x171717, len: 1.45, legL: 1.15, head: 1.05, ears: 'tall',   hp: 8000, atk: 810, ab: 4400, spd: 1.12, abil: 'Ağır darbe', desc: 'Sonraki vuruşu 3 kat hasarla yapar.' },
+  collie:     { name: 'Border Collie', title: 'Siyah Beyaz Ok',   fur: 0x1E293B, cream: 0xFFFFFF, leg: 0x1E293B, len: 1.35, legL: 1.05, head: 1.0,  ears: 'tall',   hp: 7500, atk: 730, ab: 4800, spd: 1.22, abil: 'Hız patlaması', desc: '15 saniye boyunca çok hızlı koşar.' },
+  technohav:  { name: 'TechnoHav',     title: 'Ritim Canavarı',   fur: 0x475569, cream: 0x1E293B, leg: 0x334155, visor: 0x22D3EE,  len: 1.25, legL: 1.0,  head: 1.05, ears: 'tall',   hp: 8300, atk: 760, ab: 5300, spd: 0.98, abil: 'Robotik ışın', desc: 'Önündeki çizgide lazer ışını atar ve sersemletir.', robot: true },
+  pianist:    { name: 'PiyanistHav',   title: 'Virtüöz',          fur: 0x18181B, cream: 0xFFFFFF, leg: 0x09090B, len: 1.3,  legL: 1.0,  head: 1.0,  ears: 'tall',   hp: 7700, atk: 690, ab: 5000, spd: 0.98, abil: 'Piyano düşürme', desc: 'Kalkan delen ağır piyano etkisiyle alan hasarı verir.' },
+  buyucu:     { name: 'BüyücüHav',     title: 'Gizem Ustası',     fur: 0x7E22CE, cream: 0xF3E8FF, leg: 0x4C1D95, len: 1.2,  legL: 1.0,  head: 1.0,  ears: 'floppy', hp: 7200, atk: 650, ab: 4800, spd: 1.06, abil: 'Görünmezlik', desc: '8 saniye görünmez olur; botlar onu hedefleyemez.', wizard: true },
+  annoying:   { name: 'Annoying Dog',  title: 'Neşeli Bela',      fur: 0xF8FAFC, cream: 0xFFFFFF, leg: 0xE2E8F0, len: 1.25, legL: 0.9,  head: 1.05, ears: 'floppy', hp: 7800, atk: 660, ab: 4700, spd: 0.98, abil: 'Sinir bozucu havlama', desc: 'Yakındaki rakipleri 8 saniye yavaşlatır ve hasar verir.' },
+  fox:        { name: 'Ateşli Tilki',  title: 'Alev Kuyruk',      fur: 0xEA580C, cream: 0xFFFFFF, leg: 0x29150A, len: 1.3,  legL: 0.95, head: 1.0,  ears: 'tall',   hp: 8500, atk: 820, ab: 5800, spd: 1.18, abil: 'Ateş topu', desc: 'Geniş alanı yakar ve 6 saniye boyunca yanık hasarı verir.', tail: 'fox' },
+  electrohav: { name: 'ElectroHav',    title: 'Şimşek Yürek',     fur: 0x2563EB, cream: 0xDBEAFE, leg: 0x1E3A8A, len: 1.25, legL: 1.0,  head: 1.0,  ears: 'tall',   hp: 7600, atk: 710, ab: 5200, spd: 1.14, abil: 'Şimşek', desc: '8 birimlik alana şimşek indirir ve 5 saniye yıldırım hasarı verir.', electro: true, tail: 'bolt' },
+  ejder:      { name: 'Ejder',         title: 'Alev Lordu',       fur: 0xDC2626, cream: 0xFACC15, leg: 0x7F1D1D, len: 1.4,  legL: 1.0,  head: 1.1,  ears: 'tall',   hp: 9200, atk: 800, ab: 6200, spd: 1.02, abil: 'Ejder alevi', desc: 'Uzun menzilli dev alev dalgasıyla hattaki düşmanları vurur.', dragon: true, tail: 'dragon' },
+  rainbowhav: { name: 'HipnoHav',      title: 'Zihin Bükücü',     fur: 0x6D28D9, cream: 0xDDD6FE, leg: 0x3B0764, tophat: 0x1E1B4B, len: 1.25, legL: 1.0,  head: 1.0,  ears: 'floppy', hp: 8000, atk: 700, ab: 0,    spd: 1.06, abil: 'Hipnoz', desc: '19 birimlik alandaki rakipleri 12 saniye hipnotize eder.', hipnoHav: true, tail: 'curl' },
+  rockerhav:  { name: 'RockerHav',     title: 'Sahne Yıldızı',    fur: 0x64748B, cream: 0xF1F5F9, leg: 0x1E293B, mohawk: 0xEF4444, len: 1.25, legL: 1.0,  head: 1.0,  ears: 'floppy', hp: 7800, atk: 710, ab: 5200, spd: 1.02, abil: 'Gitar solosu', desc: '5 saniye gitar çalar; 12 birimlik alandakilere hasar ve sersemletme verir.', rocker: true },
+  egghav:     { name: 'YumurtaHav',    title: 'Neşeli Kabuk',     fur: 0xFFFBEB, cream: 0xF59E0B, leg: 0xFDE68A, len: 1.0,  legL: 0.65, head: 1.0,  ears: 'up',     hp: 8400, atk: 660, ab: 0,    spd: 0.98, abil: 'Hipnoz dansı', desc: '7 saniye dans ederek 16 birimlik alandaki düşmanları hipnotize eder.', egg: true, tail: 'curl' },
+  capybara:   { name: 'Capybara',      title: 'Rahat Takılan',    fur: 0xA1623B, cream: 0xD6A87C, leg: 0x783F1D, hawaii: 0x2DD4BF, len: 1.3,  legL: 0.65, head: 1.1,  ears: 'up',     hp: 10200, atk: 680, ab: 0,   spd: 0.9,  abil: 'Taş gibi sakin', desc: '7 saniye hasar/etki bağışıklığı kazanır (ilk 5 sn hareketsiz).', capy: true }
 };
+
 const BREED_PRICE = {
   corgi: 100, poodle: 115, husky: 125, beagle: 135, pug: 148, dachshund: 150, golden: 175,
   bulldog: 250, annoying: 250, doberman: 275, technohav: 280, collie: 300, buyucu: 300,
@@ -569,13 +590,105 @@ const BREED_PRICE = {
   egghav: 600, ejder: 900
 };
 const MAX_LV = 10, LV_BONUS = 0.04, UP_GOLD = 2000, UP_GEMS = 2;
-const getLv = k => Math.max(0, Math.min(MAX_LV, Math.floor(Number(save.levels && save.levels[k]) || 0)));
-const lvMul = lv => 1 + LV_BONUS * Math.max(0, Math.min(MAX_LV, lv | 0));
+const getLv = k => Math.max(1, Math.min(MAX_LV, Math.floor(Number(save.levels && save.levels[k]) || 10)));
+const lvMul = lv => 1 + LV_BONUS * Math.max(0, Math.min(MAX_LV, (lv - 1) | 0));
 let selectedBreed = 'shiba', viewBreed = 'shiba';
 
-// Oluşturulan görseller için yol: önce assets/sprites/<key>.png, yoksa kök <key>.png, ikisi de yoksa 3B önizleme görüntüsü
-const spriteFallbackCache = {};
-function bindBreedImage(imgEl, key) {
+// ---------- Oluşturulan Karakter Görselleri Eşleme ----------
+const customArtCache = {};
+function getCharacterArt(key) {
+  if (customArtCache[key]) return customArtCache[key];
+  const b = BREEDS[key] || BREEDS.shiba;
+  const hex = c => '#' + c.toString(16).padStart(6, '0');
+  const fur = hex(b.fur), cream = hex(b.cream), leg = hex(b.leg);
+
+  let extraHead = '', extraBody = '', extraItem = '';
+  if (b.hoodie) {
+    extraBody += `<rect x="74" y="138" width="92" height="66" rx="22" fill="#ff8c1a" stroke="#18121e" stroke-width="5"/>
+      <path d="M96 138 Q120 156 144 138" fill="none" stroke="#18121e" stroke-width="4"/>
+      <circle cx="120" cy="166" r="9" fill="#ffd23c" stroke="#18121e" stroke-width="3"/>`;
+  }
+  if (b.visor) {
+    extraHead += `<rect x="76" y="76" width="88" height="26" rx="12" fill="${hex(b.visor)}" fill-opacity="0.88" stroke="#18121e" stroke-width="5"/>
+      <line x1="86" y1="84" x2="112" y2="84" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  if (b.scarf) {
+    extraBody += `<path d="M82 136 Q120 154 158 136 L152 154 Q120 170 88 154 Z" fill="#ef4444" stroke="#18121e" stroke-width="5"/>
+      <path d="M134 150 L146 186 L128 188 L122 154 Z" fill="#dc2626" stroke="#18121e" stroke-width="4"/>`;
+  }
+  if (b.gloves) {
+    extraItem += `<circle cx="62" cy="162" r="16" fill="#ef4444" stroke="#18121e" stroke-width="5"/>
+      <circle cx="178" cy="152" r="16" fill="#ef4444" stroke="#18121e" stroke-width="5"/>`;
+  }
+  if (b.tophat) {
+    extraHead += `<ellipse cx="120" cy="48" rx="46" ry="11" fill="#1e1b4b" stroke="#18121e" stroke-width="5"/>
+      <rect x="92" y="10" width="56" height="38" rx="6" fill="#312e81" stroke="#18121e" stroke-width="5"/>
+      <rect x="92" y="36" width="56" height="9" fill="#2dd4bf" stroke="#18121e" stroke-width="3"/>`;
+    extraBody += `<path d="M72 140 Q120 128 168 140 L182 204 Q120 190 58 204 Z" fill="#6d28d9" stroke="#18121e" stroke-width="5"/>
+      <circle cx="176" cy="144" r="16" fill="#fde047" stroke="#18121e" stroke-width="4"/>
+      <circle cx="176" cy="144" r="9" fill="none" stroke="#ec4899" stroke-width="3"/>`;
+  }
+  if (b.mohawk) {
+    extraHead += `<path d="M104 46 L112 12 L122 36 L130 10 L138 46 Z" fill="#ef4444" stroke="#18121e" stroke-width="4"/>`;
+    extraBody += `<rect x="76" y="138" width="88" height="62" rx="16" fill="#1e293b" stroke="#18121e" stroke-width="5"/>`;
+    extraItem += `<path d="M68 176 L166 132 L176 146 L82 192 Z" fill="#d97706" stroke="#18121e" stroke-width="4"/>
+      <ellipse cx="82" cy="184" rx="22" ry="16" fill="#f59e0b" stroke="#18121e" stroke-width="4"/>`;
+  }
+  if (b.egg) {
+    extraBody += `<path d="M74 128 L88 140 L104 126 L120 140 L136 126 L152 140 L166 128 Q174 198 120 206 Q66 198 74 128 Z" fill="#fffbeb" stroke="#18121e" stroke-width="5"/>
+      <circle cx="120" cy="172" r="15" fill="#f59e0b" stroke="#18121e" stroke-width="4"/>`;
+    extraHead += `<path d="M84 56 Q120 22 156 56 L144 64 L132 54 L120 64 L108 54 L96 64 Z" fill="#fffbeb" stroke="#18121e" stroke-width="4"/>`;
+  }
+  if (b.hawaii) {
+    extraHead += `<path d="M84 54 Q120 34 156 54 Z" fill="#22c55e" stroke="#18121e" stroke-width="4"/>
+      <rect x="78" y="76" width="84" height="22" rx="8" fill="#18121e"/>`;
+    extraBody += `<rect x="74" y="136" width="92" height="66" rx="18" fill="#2dd4bf" stroke="#18121e" stroke-width="5"/>
+      <circle cx="96" cy="158" r="8" fill="#fb7185"/><circle cx="144" cy="174" r="9" fill="#fb7185"/>`;
+    extraItem += `<circle cx="116" cy="172" r="15" fill="#92400e" stroke="#18121e" stroke-width="4"/>
+      <line x1="116" y1="158" x2="128" y2="142" stroke="#fff" stroke-width="4"/>`;
+  }
+  if (b.wizard) {
+    extraHead += `<path d="M74 56 L166 56 L124 8 Z" fill="#581c87" stroke="#18121e" stroke-width="5"/>
+      <ellipse cx="120" cy="56" rx="54" ry="11" fill="#6b21a8" stroke="#18121e" stroke-width="5"/>`;
+  }
+  if (b.dragon) {
+    extraBody += `<path d="M72 136 L26 112 L42 156 L72 164 Z" fill="#ef4444" stroke="#18121e" stroke-width="5"/>
+      <path d="M168 136 L214 112 L198 156 L168 164 Z" fill="#ef4444" stroke="#18121e" stroke-width="5"/>`;
+  }
+
+  const earsSvg = b.ears === 'floppy'
+    ? `<ellipse cx="72" cy="88" rx="16" ry="30" transform="rotate(16 72 88)" fill="${leg}" stroke="#18121e" stroke-width="5"/>
+       <ellipse cx="168" cy="88" rx="16" ry="30" transform="rotate(-16 168 88)" fill="${leg}" stroke="#18121e" stroke-width="5"/>`
+    : `<path d="M76 66 L66 24 L102 52 Z" fill="${fur}" stroke="#18121e" stroke-width="5" stroke-linejoin="round"/>
+       <path d="M164 66 L174 24 L138 52 Z" fill="${fur}" stroke="#18121e" stroke-width="5" stroke-linejoin="round"/>`;
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+    <ellipse cx="120" cy="218" rx="64" ry="14" fill="rgba(0,0,0,0.28)"/>
+    <path d="M76 176 Q42 156 54 128 Q66 116 78 136" fill="none" stroke="#18121e" stroke-width="18" stroke-linecap="round"/>
+    <path d="M76 176 Q42 156 54 128 Q66 116 78 136" fill="none" stroke="${fur}" stroke-width="10" stroke-linecap="round"/>
+    <rect x="86" y="188" width="24" height="28" rx="10" fill="${leg}" stroke="#18121e" stroke-width="5"/>
+    <rect x="130" y="188" width="24" height="28" rx="10" fill="${leg}" stroke="#18121e" stroke-width="5"/>
+    <rect x="78" y="136" width="84" height="64" rx="26" fill="${fur}" stroke="#18121e" stroke-width="5"/>
+    <ellipse cx="120" cy="170" rx="26" ry="22" fill="${cream}"/>
+    ${extraBody}
+    <rect x="58" y="144" width="22" height="34" rx="11" transform="rotate(22 68 156)" fill="${fur}" stroke="#18121e" stroke-width="5"/>
+    <rect x="160" y="144" width="22" height="34" rx="11" transform="rotate(-22 172 156)" fill="${fur}" stroke="#18121e" stroke-width="5"/>
+    ${extraItem}
+    ${earsSvg}
+    <circle cx="120" cy="92" r="48" fill="${fur}" stroke="#18121e" stroke-width="5"/>
+    <ellipse cx="120" cy="108" rx="34" ry="26" fill="${cream}"/>
+    <circle cx="101" cy="86" r="7" fill="#18121e"/><circle cx="103" cy="84" r="2.5" fill="#fff"/>
+    <circle cx="139" cy="86" r="7" fill="#18121e"/><circle cx="141" cy="84" r="2.5" fill="#fff"/>
+    <ellipse cx="120" cy="101" rx="9" ry="6" fill="#18121e"/>
+    <path d="M104 113 Q120 126 136 113" fill="none" stroke="#18121e" stroke-width="4.5" stroke-linecap="round"/>
+    ${extraHead}
+  </svg>`;
+  customArtCache[key] = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  return customArtCache[key];
+}
+
+function bindCharacterImg(imgEl, key) {
+  const fallback = getCharacterArt(key);
   imgEl.dataset.step = '0';
   imgEl.src = `assets/sprites/${key}.png`;
   imgEl.onerror = () => {
@@ -584,12 +697,12 @@ function bindBreedImage(imgEl, key) {
       imgEl.src = `${key}.png`;
     } else {
       imgEl.onerror = null;
-      imgEl.src = render3DSprite(key);
+      imgEl.src = fallback;
     }
   };
 }
 
-// ---------- Three.js 3B Sahne ----------
+// ---------- Three.js 3B Arena & Harita ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.setSize(innerWidth, innerHeight);
@@ -614,32 +727,25 @@ const toon = c => new THREE.MeshToonMaterial({ color: c });
 const toonD = c => new THREE.MeshToonMaterial({ color: c, side: THREE.DoubleSide });
 const mats = { dark: toon(0x2A1A0E), energy: toon(0xFFFF00), heal: toon(0x00FF00) };
 
-// Harita temaları
 const MAPS = [
-  { key: 'grass',   name: 'Gün Doğumu', ground: 0x4f9a45, mount: 0x6f8fa3, leaf: 0x2f6b34, sky: 0x6fb0c8 },
-  { key: 'desert',  name: 'Çöl Arena',  ground: 0xd9a868, mount: 0xb9845a, leaf: 0x7a8a45, sky: 0xf4c27a },
-  { key: 'night',   name: 'Gece',       ground: 0x1b3a26, mount: 0x1c2a44, leaf: 0x10281c, sky: 0x122248 },
-  { key: 'sunrise', name: 'Şafak',      ground: 0x4a7a38, mount: 0x7a5a70, leaf: 0x2f5a2a, sky: 0xf39c6b },
-  { key: 'snow',    name: 'Karlı',      ground: 0xeef5fb, mount: 0xc9d8e6, leaf: 0xd6e6ee, sky: 0xb8d8f0 }
+  { key: 'grass',   name: 'Gün Doğumu', ground: 0x4f9a45, tileA: 0x2d8a34, tileB: 0x5cc43b, tileC: 0x9c6635, mount: 0x6f8fa3, leaf: 0x2f6b34, sky: 0x7ac5df },
+  { key: 'desert',  name: 'Çöl Arena',  ground: 0xd99b52, tileA: 0xd99b52, tileB: 0xe6ad63, tileC: 0xc27d38, mount: 0xb9845a, leaf: 0x2e8b57, sky: 0xf4a261 },
+  { key: 'night',   name: 'Gece',       ground: 0x1b3a26, tileA: 0x1b3a26, tileB: 0x234d33, tileC: 0x3b2d22, mount: 0x1c2a44, leaf: 0x10281c, sky: 0x122248 },
+  { key: 'snow',    name: 'Karlı',      ground: 0xeef5fb, tileA: 0xe2eef8, tileB: 0xffffff, tileC: 0xcbd5e1, mount: 0xc9d8e6, leaf: 0xd6e6ee, sky: 0xb8d8f0 }
 ];
 let mapIndex = 0;
 
-// Zemin karoları
+const tiles = new THREE.InstancedMesh(boxGeo(2, 0.4, 2), new THREE.MeshLambertMaterial({ color: 0xffffff }), AX * AZ);
 {
-  const tiles = new THREE.InstancedMesh(boxGeo(2, 0.4, 2), new THREE.MeshLambertMaterial({ color: 0xffffff }), AX * AZ);
-  const m = new THREE.Matrix4(), c = new THREE.Color(), grass = [0x066B0A, 0x066B0A, 0x99FF00];
+  const m = new THREE.Matrix4();
   let i = 0;
   for (let zi = 0; zi < AZ; zi++) {
     for (let xi = 0; xi < AX; xi++) {
       m.makeTranslation(-AX + xi * 2 + 1, -0.2, -AZ + zi * 2 + 1);
-      tiles.setMatrixAt(i, m);
-      c.setHex(Math.random() < 0.15 ? 0xFF8000 : grass[Math.floor(Math.random() * grass.length)]);
-      tiles.setColorAt(i, c);
-      i++;
+      tiles.setMatrixAt(i++, m);
     }
   }
   tiles.instanceMatrix.needsUpdate = true;
-  tiles.instanceColor.needsUpdate = true;
   scene.add(tiles);
 }
 
@@ -667,48 +773,60 @@ function applyMap(idx) {
   groundPlane.material.color.setHex(m.ground);
   mountMat.color.setHex(m.mount);
   leafMat.color.setHex(m.leaf);
+  const c = new THREE.Color();
+  for (let i = 0; i < AX * AZ; i++) {
+    const r = (i * 17) % 10;
+    c.setHex(r < 2 ? m.tileC : (r % 2 === 0 ? m.tileA : m.tileB));
+    tiles.setColorAt(i, c);
+  }
+  if (tiles.instanceColor) tiles.instanceColor.needsUpdate = true;
   if ($('mapShow')) $('mapShow').textContent = m.name;
+  if ($('evSubMap')) $('evSubMap').textContent = 'Harita: ' + m.name;
 }
 applyMap(0);
 
-// Engeller & sandıklar
 const obstacles = [], chests = [], waterList = [], pickups = [];
-const CHEST_COLORS = [0x00FF00, 0x992A7A, 0xFFCC00, 0xFF0044, 0xFFFF00, 0x00FFFF, 0x8000FF, 0xFF8000, 0xFF0077, 0x5577AA];
+const CHEST_COLORS = [0x22C55E, 0xA855F7, 0xFACC15, 0xEF4444, 0x38BDF8, 0xF97316, 0xEC4899, 0x3B82F6];
 
 function addCrate(x, z) {
-  const m = new THREE.Mesh(boxGeo(2, 1.6, 2), toon(0xd9893f));
-  m.position.set(x, 0.8, z); m.castShadow = true; m.receiveShadow = true;
-  scene.add(m);
-  obstacles.push({ x, z, hw: 1, hd: 1, h: 1.6, top: 1.6, standable: true, mesh: m });
+  const g = new THREE.Group();
+  const isDesert = MAPS[mapIndex].key === 'desert';
+  const m = new THREE.Mesh(boxGeo(2, 1.6, 2), toon(isDesert ? 0xa89984 : 0xd9893f));
+  m.position.y = 0.8; m.castShadow = true; m.receiveShadow = true;
+  const rim = new THREE.Mesh(boxGeo(2.06, 0.22, 2.06), toon(isDesert ? 0x78716c : 0x8a4a14));
+  rim.position.y = 1.48;
+  g.add(m, rim);
+  g.position.set(x, 0, z);
+  scene.add(g);
+  obstacles.push({ x, z, hw: 1, hd: 1, h: 1.6, top: 1.6, standable: true, mesh: g });
 }
 function addBarrel(x, z) {
+  const g = new THREE.Group();
   const m = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 1.5, 14), toon(0xC9783A));
-  m.position.set(x, 0.75, z); m.castShadow = true;
-  scene.add(m);
-  obstacles.push({ x, z, hw: 0.72, hd: 0.72, h: 1.5, top: 1.5, mesh: m });
-}
-function addFence(x, z, len, alongX) {
-  const m = new THREE.Mesh(boxGeo(alongX ? len : 0.4, 1.1, alongX ? 0.4 : len), toon(0xB5733A));
-  m.position.set(x, 0.55, z); m.castShadow = true;
-  scene.add(m);
-  obstacles.push({ x, z, hw: alongX ? len / 2 : 0.25, hd: alongX ? 0.25 : len / 2, h: 1.1, top: 1.1, mesh: m });
+  m.position.y = 0.75; m.castShadow = true;
+  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.14, 14), toon(0x3a2a22)); b1.position.y = 0.35;
+  const b2 = b1.clone(); b2.position.y = 1.15;
+  g.add(m, b1, b2);
+  g.position.set(x, 0, z);
+  scene.add(g);
+  obstacles.push({ x, z, hw: 0.72, hd: 0.72, h: 1.5, top: 1.5, mesh: g });
 }
 function addTree(x, z) {
   const g = new THREE.Group();
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 3, 6), toon(0x5b3a22));
-  trunk.position.y = 1.5;
-  const crown = new THREE.Mesh(new THREE.ConeGeometry(2.4, 4.8, 7), leafMat);
-  crown.position.y = 4.8;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 3.6, 7), toon(0x7c4a27));
+  trunk.position.y = 1.8;
+  const crown = new THREE.Mesh(new THREE.ConeGeometry(2.5, 4.4, 7), leafMat);
+  crown.position.y = 5.0;
   g.add(trunk, crown);
   g.position.set(x, 0, z);
   scene.add(g);
-  obstacles.push({ x, z, hw: 0.4, hd: 0.4, h: 0, top: 99, mesh: g });
+  obstacles.push({ x, z, hw: 0.45, hd: 0.45, h: 0, top: 99, mesh: g });
 }
 function addPond(cx, cz, w, d) {
   const mesh = new THREE.Mesh(boxGeo(w, 0.2, d), toon(0x0B4F9C));
   mesh.position.set(cx, -0.05, cz);
-  const surf = new THREE.Mesh(boxGeo(w - 0.2, 0.05, d - 0.2), new THREE.MeshBasicMaterial({ color: 0x3FC4FF, transparent: true, opacity: 0.72 }));
-  surf.position.set(cx, 0.06, cz);
+  const surf = new THREE.Mesh(boxGeo(w - 0.2, 0.05, d - 0.2), new THREE.MeshBasicMaterial({ color: 0x3FC4FF, transparent: true, opacity: 0.78 }));
+  surf.position.set(cx, 0.07, cz);
   scene.add(mesh, surf);
   waterList.push({ surf, cx, cz });
   obstacles.push({ x: cx, z: cz, hw: w / 2, hd: d / 2, h: 0, top: 0, water: true, mesh });
@@ -729,10 +847,10 @@ function hitChest(o, amt) {
   if (o.hp <= 0) {
     o.hp = 0; o.top = -10; o.mesh.visible = false;
     sfx('chest'); questEvent('chest');
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.8, 14, 10), mats.heal);
-    mesh.position.set(o.x, 0.7, o.z);
+    const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.85, 0), mats.energy);
+    mesh.position.set(o.x, 0.85, o.z);
     scene.add(mesh);
-    pickups.push({ type: 'heal', full: true, mesh, active: true, x: o.x, z: o.z, t: 0 });
+    pickups.push({ type: 'energy', mesh, active: true, x: o.x, z: o.z });
   }
 }
 
@@ -748,26 +866,25 @@ function buildWorld(seed = 101) {
   const realRandom = Math.random;
   Math.random = mulberry(seed);
   try {
-    [[-10, -7], [-10, 7], [10, -7], [10, 7], [-4, 0], [4, 0]].forEach(([x, z]) => addCrate(x, z));
-    addPond(-12, -8, 10, 7);
-    addPond(12, 8, 10, 7);
-    [[-12, -2], [12, 4], [-2, 9], [7, -10], [-14, -9]].forEach(([x, z]) => addTree(x, z));
+    [[-12, -8], [-12, 8], [12, -8], [12, 8], [-6, 0], [6, 0]].forEach(([x, z]) => addCrate(x, z));
+    addPond(-18, -10, 10, 7);
+    addPond(18, 10, 10, 7);
+    [[-16, -2], [16, 4], [-2, 12], [9, -12]].forEach(([x, z]) => addTree(x, z));
 
-    const OPEN = [[0, 0, 28], [-BX * 0.5, BZ * 0.4, 22], [BX * 0.5, -BZ * 0.4, 22]];
+    const OPEN = [[0, 0, 26], [-BX * 0.5, BZ * 0.4, 20], [BX * 0.5, -BZ * 0.4, 20]];
     let tries = 0;
-    while (obstacles.length < 180 && tries < 25000) {
+    while (obstacles.length < 165 && tries < 20000) {
       tries++;
       const x = (Math.random() * 2 - 1) * BX * 0.75, z = (Math.random() * 2 - 1) * BZ * 0.75;
       if (isBlocked(x, z, 2.5) || OPEN.some(([cx, cz, r]) => Math.hypot(x - cx, z - cz) < r)) continue;
       const r = Math.random();
-      if (r < 0.14) addTree(x, z);
-      else if (r < 0.52) addCrate(x, z);
-      else if (r < 0.68) addBarrel(x, z);
-      else if (r < 0.84) addFence(x, z, 6 + Math.random() * 4, Math.random() < 0.5);
+      if (r < 0.16) addTree(x, z);
+      else if (r < 0.56) addCrate(x, z);
+      else if (r < 0.74) addBarrel(x, z);
       else addPond(x, z, 7 + Math.random() * 5, 5 + Math.random() * 4);
     }
     let cPlaced = 0, cTries = 0;
-    while (cPlaced < 36 && cTries < 25000) {
+    while (cPlaced < 34 && cTries < 20000) {
       cTries++;
       const x = (Math.random() * 2 - 1) * BX * 0.75, z = (Math.random() * 2 - 1) * BZ * 0.75;
       if (!isBlocked(x, z, 2.5)) { addChest(x, z); cPlaced++; }
@@ -817,15 +934,25 @@ function buildDog(teamHex, b) {
   const H = 0.85 * b.legL, dy = H - 0.85;
   const body = put(S(1), fur, 0, 1.1 + dy, 0, b.capy ? 0.95 : 0.88, b.egg ? 1.15 : 0.78, b.len);
   if (!b.egg) put(S(0.52), cream, 0, 1.05 + dy, 0.72 * b.len, 1, 0.9, 0.8);
+
+  if (b.hoodie) {
+    put(S(1.04), toon(b.hoodie), 0, 1.12 + dy, -0.04, 0.92, 0.82, b.len * 0.95);
+    put(boxGeo(0.95, 0.85, 0.45), toon(0xd97706), 0, 1.3 + dy, -b.len * 0.85);
+  }
+  if (b.hawaii) put(S(1.03), toon(b.hawaii), 0, 1.12 + dy, 0, 0.96, 0.8, b.len * 0.96);
+  if (b.tophat) put(boxGeo(1.5, 1.35, 0.08), toonD(0x6d28d9), 0, 1.25 + dy, -b.len * 0.85);
+  if (b.scarf) put(new THREE.TorusGeometry(0.56, 0.14, 8, 22), toon(b.scarf), 0, 1.45 + dy, 0.68 * b.len).rotation.x = Math.PI / 2;
+
   const legs = [];
   for (const [x, s] of [[-0.38, 1], [0.38, 1], [-0.38, -1], [0.38, -1]]) {
     const pivot = new THREE.Group();
     pivot.position.set(x, H, s * 0.58 * b.len);
     model.add(pivot);
     put(new THREE.CylinderGeometry(0.15, 0.13, H, 10), legMat, 0, -H / 2, 0);
-    put(S(0.2), cream, 0, -H + 0.1, 0.1, 1.3, 0.7, 1.6, pivot);
+    put(S(0.2), b.gloves && s > 0 ? toon(b.gloves) : cream, 0, -H + 0.1, 0.1, 1.35, 0.75, 1.6, pivot);
     legs.push({ pivot, front: s > 0, side: x < 0 ? -1 : 1 });
   }
+
   const head = new THREE.Group();
   head.position.set(0, 1.8 + dy, 0.77 * b.len);
   head.scale.setScalar(b.head);
@@ -833,11 +960,25 @@ function buildDog(teamHex, b) {
   put(S(0.62), fur, 0, 0, 0, 1, 1, 1, head);
   put(S(0.3), cream, 0, -0.2, 0.5, b.capy ? 1.2 : 1.1, 0.85, b.capy ? 1.6 : 1.4, head);
   put(S(0.09), mats.dark, 0, -0.08, 0.9, 1, 1, 1, head);
+
   for (const s of [-1, 1]) {
     put(S(0.075), mats.dark, s * 0.27, 0.1, 0.55, 1, 1, 1, head);
     const ear = put(new THREE.ConeGeometry(0.24, 0.72, 6), fur, s * 0.32, 0.55, -0.05, 1, 1, 0.45, head);
     if (b.ears === 'floppy') { ear.position.set(s * 0.48, 0.15, -0.05); ear.rotation.z = s * 0.9; }
     else ear.rotation.z = -s * 0.2;
+  }
+
+  if (b.hoodie) {
+    put(new THREE.CylinderGeometry(0.62, 0.62, 0.06, 20, 1, false, -Math.PI / 2, Math.PI), toonD(0xd94111), 0, 0.38, 0.05, 1, 1, 1, head);
+    put(S(0.56), toon(0xd94111), 0, 0.42, -0.04, 1, 0.65, 1, head);
+  }
+  if (b.visor) put(boxGeo(0.92, 0.26, 0.14), new THREE.MeshBasicMaterial({ color: b.visor }), 0, 0.12, 0.58, 1, 1, 1, head);
+  if (b.tophat) {
+    put(new THREE.CylinderGeometry(0.85, 0.85, 0.08, 20), toon(0x1e1b4b), 0, 0.52, 0, 1, 1, 1, head);
+    put(new THREE.CylinderGeometry(0.5, 0.52, 0.65, 16), toon(0x312e81), 0, 0.85, 0, 1, 1, 1, head);
+  }
+  if (b.mohawk) {
+    for (let i = 0; i < 4; i++) put(new THREE.ConeGeometry(0.11, 0.42, 6), toon(0xef4444), 0, 0.66, -0.22 + i * 0.18, 1, 1, 1, head);
   }
   if (b.wizard) {
     put(new THREE.ConeGeometry(0.75, 1.25, 16), toon(0x4B1E8C), 0, 0.95, 0, 1, 1, 1, head);
@@ -849,21 +990,29 @@ function buildDog(teamHex, b) {
       w.rotation.z = s * 0.35;
     }
   }
+
   const tailPivot = new THREE.Group();
   tailPivot.position.set(0, 1.2 + dy, -0.7 * b.len);
   model.add(tailPivot);
   if (!b.capy) put(new THREE.CylinderGeometry(0.12, 0.16, 1.0, 8), fur, 0, 0.45, -0.25).rotation.x = -0.5;
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(1.3, 24), new THREE.MeshBasicMaterial({ color: teamHex, transparent: true, opacity: 0.55 }));
-  disc.rotation.x = -Math.PI / 2; disc.position.y = 0.02;
-  root.add(disc);
+
+  const ringGrp = new THREE.Group();
+  const disc = new THREE.Mesh(new THREE.RingGeometry(1.05, 1.38, 32), new THREE.MeshBasicMaterial({ color: teamHex, transparent: true, opacity: 0.85, side: THREE.DoubleSide }));
+  disc.rotation.x = -Math.PI / 2; disc.position.y = 0.03;
+  const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.55, 3), new THREE.MeshBasicMaterial({ color: teamHex }));
+  arrow.rotation.x = Math.PI / 2; arrow.position.set(0, 0.05, 1.62);
+  ringGrp.add(disc, arrow);
+  root.add(ringGrp);
+
   const shieldMesh = new THREE.Mesh(new THREE.SphereGeometry(1.65, 16, 12), new THREE.MeshBasicMaterial({ color: 0x00FFFF, transparent: true, opacity: 0.35 }));
   shieldMesh.position.y = 1.0; shieldMesh.visible = false;
   root.add(shieldMesh);
-  return { g: root, model, body, legs, head, headY: 1.8 + dy, tailPivot, disc, shieldMesh };
+
+  return { g: root, model, body, legs, head, headY: 1.8 + dy, tailPivot, disc: ringGrp, shieldMesh };
 }
 
 function poseDog(v, st) {
-  const A = st.moving && !st.airborne ? (st.vel > 11 ? 0.9 : 0.5) : 0;
+  const A = st.moving && !st.airborne ? (st.vel > 11 ? 0.9 : 0.55) : 0;
   for (const L of v.legs) {
     const diag = L.front === (L.side < 0);
     let r = st.airborne ? (L.front ? -0.8 : 0.8) : Math.sin(st.walkT + (diag ? 0 : Math.PI)) * A;
@@ -871,20 +1020,47 @@ function poseDog(v, st) {
     if (st.abP >= 0 && L.front) r -= Math.sin(st.abP * Math.PI) * 0.8;
     L.pivot.rotation.x = r;
   }
-  v.model.position.y = st.moving && !st.airborne ? Math.abs(Math.sin(st.walkT)) * 0.07 : 0;
+  v.model.position.y = st.moving && !st.airborne ? Math.abs(Math.sin(st.walkT)) * 0.08 : 0;
   v.model.rotation.y = st.abP >= 0 && st.abP < 1 ? (1 - st.abP) * Math.PI * 2 : 0;
   v.head.rotation.z = st.stun > 0 ? Math.sin(st.clock * 30) * 0.2 : 0;
-  v.tailPivot.rotation.z = Math.sin(st.clock * 8) * 0.25;
+  v.tailPivot.rotation.z = Math.sin(st.clock * 8) * 0.28;
 }
 
-function makeBar(team, isPlayer) {
-  const g = new THREE.Group();
-  const bg = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.2), new THREE.MeshBasicMaterial({ color: 0x222222 }));
-  const fill = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.14), new THREE.MeshBasicMaterial({ color: isPlayer ? 0x00FF00 : TEAM[team] }));
-  fill.position.z = 0.01;
-  g.add(bg, fill);
-  scene.add(g);
-  return { g, fill };
+function makeNameAndHpTag(name, maxHp, teamHex, isPlayer) {
+  const cv = document.createElement('canvas');
+  cv.width = 360; cv.height = 110;
+  const ctx = cv.getContext('2d');
+  const tex = new THREE.CanvasTexture(cv);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.8), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+  scene.add(mesh);
+
+  const draw = (hp) => {
+    ctx.clearRect(0, 0, 360, 110);
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 30px "Lilita One", sans-serif';
+    ctx.strokeStyle = '#0a1230'; ctx.lineWidth = 6;
+    ctx.strokeText(name, 180, 32);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(name, 180, 32);
+
+    ctx.font = 'bold 21px "Lilita One", sans-serif';
+    const hpTxt = `Can: ${Math.max(0, Math.round(hp))} / ${maxHp}`;
+    ctx.strokeText(hpTxt, 180, 60);
+    ctx.fillStyle = '#bef264';
+    ctx.fillText(hpTxt, 180, 60);
+
+    const bx = 45, by = 72, bw = 270, bh = 22;
+    ctx.fillStyle = '#0a1230';
+    ctx.beginPath(); ctx.roundRect(bx - 3, by - 3, bw + 6, bh + 6, 8); ctx.fill();
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 6); ctx.fill();
+    const ratio = Math.max(0, Math.min(1, hp / maxHp));
+    ctx.fillStyle = isPlayer ? '#4ade80' : (teamHex === TEAM.blue ? '#3b82f6' : '#ef4444');
+    if (ratio > 0) { ctx.beginPath(); ctx.roundRect(bx, by, bw * ratio, bh, 6); ctx.fill(); }
+    tex.needsUpdate = true;
+  };
+  draw(maxHp);
+  return { mesh, draw, lastHp: maxHp };
 }
 
 // ---------- Ses Efektleri ----------
@@ -914,7 +1090,7 @@ function sfx(n) {
   else if (n === 'lose') [392, 330, 262].forEach((f, i) => setTimeout(() => beep(f, 0.25, 'triangle', 0.1), i * 160));
 }
 
-// ---------- Görevler & Kutular ----------
+// ---------- Görevler ----------
 const QUEST_TEMPLATES = [
   { ev: 'play', text: n => n + ' maç oyna', base: 2 },
   { ev: 'win', text: n => n + ' maç kazan', base: 1 },
@@ -953,25 +1129,26 @@ function renderQuests() {
   });
 }
 
-// ---------- Savaşçılar & Modlar (3v3, 1v1, Boss Savaşı, Serbest Alan) ----------
+// ---------- Savaşçılar, Maç Başı Kart Ekranı & Modlar ----------
 let fighters = [], scores = { blue: 0, red: 0 }, player = null;
 let state = 'menu', remaining = MATCH_TIME, mode = '3v3', selectedEvent = '3v3', clock = 0;
-let atkPressed = false, abPressed = false, jumpPressed = false;
-let spaceShip = null;
+let spaceShip = null, introTimer = null;
 
 function enemies(f) { return fighters.filter(e => e.team !== f.team && e.alive && !(e.invis > 0 && !f.human)); }
 
-function makeFighter(team, isPlayer, i, breedKey, isBoss = false) {
+function makeFighter(team, isPlayer, i, breedKey, customName = null, isBoss = false) {
   const b = BREEDS[breedKey] || BREEDS.shiba;
-  const lv = isPlayer ? getLv(breedKey) : 0;
-  const k = isBoss ? 1 : (isPlayer ? 1 : 0.65) * lvMul(lv);
+  const lv = isPlayer ? getLv(breedKey) : 10;
+  const k = isBoss ? 1 : (isPlayer ? 1 : 0.72) * lvMul(lv);
   const view = buildDog(TEAM[team], b);
   if (isBoss) view.g.scale.setScalar(2.6);
   scene.add(view.g);
-  const spawn = isBoss ? new THREE.Vector3(0, 0, -18) : new THREE.Vector3(team === 'blue' ? -(BX - 14) : BX - 14, 0, [0, -5, 5][i] || 0);
+  const spawn = isBoss ? new THREE.Vector3(0, 0, -18) : new THREE.Vector3(team === 'blue' ? -(BX - 14) : BX - 14, 0, [0, -6, 6][i] || 0);
   const maxHp = isBoss ? 45000 : Math.round(b.hp * k);
+  const fName = customName || (isPlayer ? (localStorage.getItem('doggame_nick') || 'Harzem1903') : b.name);
+  const hud = makeNameAndHpTag(fName, maxHp, TEAM[team], isPlayer);
   const f = {
-    team, isPlayer, isBoss, breedKey, view, spawn, pos: spawn.clone(), human: !!isPlayer,
+    team, isPlayer, isBoss, breedKey, name: fName, view, spawn, pos: spawn.clone(), human: !!isPlayer,
     yaw: team === 'blue' ? Math.PI / 2 : -Math.PI / 2,
     hp: maxHp, maxHp,
     atk: isBoss ? 950 : Math.round(b.atk * k),
@@ -982,7 +1159,7 @@ function makeFighter(team, isPlayer, i, breedKey, isBoss = false) {
     dash: 0, dashDir: { x: 0, z: 0 }, kv: { x: 0, z: 0 },
     shield: 0, stun: 0, boost: 0, slow: 0, invis: 0, invuln: 0, root: 0, hypno: 0, heavy: 0, ride: false,
     st: { cubes: 0, dead: 0, taken: 0 },
-    bar: makeBar(team, isPlayer)
+    hud
   };
   fighters.push(f);
   return f;
@@ -1007,7 +1184,7 @@ function damage(f, amt, ux = 0, uz = 0, pierce = false, slow = 0, hypno = 0) {
 
 function attack(f) {
   if (!f || !f.alive || f.atkCd > 0 || f.stun > 0) return;
-  f.atkCd = 0.5; f.atkAnim = 0.3;
+  f.atkCd = 0.45; f.atkAnim = 0.28;
   if (f === player) sfx('attack');
   let target = null, best = 4.8;
   for (const e of enemies(f)) {
@@ -1042,7 +1219,7 @@ function castSkill(f) {
   switch (k) {
     case 'shiba':
       f.dash = 0.35; f.dashDir = { x: ux, z: uz };
-      for (const e of enemies(f)) if (Math.hypot(e.pos.x - f.pos.x, e.pos.z - f.pos.z) < 6) damage(e, f.ab, ux, uz);
+      for (const e of enemies(f)) if (Math.hypot(e.pos.x - f.pos.x, e.pos.z - f.pos.z) < 6.5) damage(e, f.ab, ux, uz);
       break;
     case 'husky':
       for (const e of enemies(f)) {
@@ -1154,7 +1331,7 @@ function updateInvisFx() {
     const want = !invis ? 1 : (ally ? 0.35 : 0);
     f.view.model.visible = want > 0;
     if (f.view.disc) f.view.disc.visible = want > 0 && f.alive;
-    if (f.bar) f.bar.g.visible = want > 0 && f.alive;
+    if (f.hud) f.hud.mesh.visible = want > 0 && f.alive;
   }
 }
 
@@ -1187,9 +1364,36 @@ function buildSpaceShip() {
   spaceShip = g;
 }
 
+function showIntroCards(onDone) {
+  const row = $('introRow');
+  row.innerHTML = fighters.map(f => {
+    const b = BREEDS[f.breedKey] || BREEDS.shiba;
+    const cls = f.isPlayer ? 'me' : f.team;
+    const art = getCharacterArt(f.breedKey);
+    return `<div class="ic ${cls}">
+      <div class="icTop"><span class="icRank">${f.isPlayer ? 'RANK 23' : 'PRO'}</span><span class="icMastery">II</span></div>
+      <img src="assets/sprites/${f.breedKey}.png" onerror="this.onerror=null;this.src='${art}'">
+      <div class="inFoot icFoot"><b>${f.name}</b><small>${b.title || b.abil}</small></div>
+    </div>`;
+  }).join('');
+  $('introNum').textContent = '3';
+  $('intro').classList.remove('hidden');
+  let c = 3;
+  clearInterval(introTimer);
+  introTimer = setInterval(() => {
+    c--;
+    if (c > 0) $('introNum').textContent = String(c);
+    else {
+      clearInterval(introTimer);
+      $('intro').classList.add('hidden');
+      onDone();
+    }
+  }, 850);
+}
+
 function startMatch(m) {
   mode = m || selectedEvent || '3v3';
-  for (const f of fighters) { scene.remove(f.view.g); scene.remove(f.bar.g); }
+  for (const f of fighters) { scene.remove(f.view.g); scene.remove(f.hud.mesh); }
   for (const p of pickups) scene.remove(p.mesh);
   if (spaceShip) { scene.remove(spaceShip); spaceShip = null; }
   document.body.classList.remove('riding');
@@ -1201,46 +1405,57 @@ function startMatch(m) {
   buildWorld(100 + mapIndex * 37);
 
   $('bossBar').classList.toggle('hidden', mode !== 'boss');
+  $('hudConsumables').classList.remove('hidden');
   $('quitBtn').classList.toggle('hidden', mode !== 'free');
   $('rideBtn').classList.toggle('hidden', mode !== 'free');
   $('flyUp').classList.add('hidden');
   $('flyDown').classList.add('hidden');
+  updateConsumableBtns();
+  buildEmoteBar();
 
   if (mode === 'free') {
     player = makeFighter('blue', true, 0, selectedBreed);
     buildSpaceShip();
   } else if (mode === 'boss') {
     player = makeFighter('blue', true, 0, selectedBreed);
-    makeFighter('blue', false, 1, 'husky');
-    makeFighter('blue', false, 2, 'golden');
-    makeFighter('red', false, 0, 'ejder', true);
+    makeFighter('blue', false, 1, 'husky', 'Husky');
+    makeFighter('blue', false, 2, 'golden', 'Golden');
+    makeFighter('red', false, 0, 'ejder', 'Ejder Boss', true);
   } else if (mode === '1v1') {
     player = makeFighter('blue', true, 0, selectedBreed);
-    makeFighter('red', false, 0, 'husky');
+    makeFighter('red', false, 0, 'husky', 'Husky');
   } else {
-    const keys = Object.keys(BREEDS);
     player = makeFighter('blue', true, 0, selectedBreed);
-    makeFighter('blue', false, 1, keys[1]);
-    makeFighter('blue', false, 2, keys[2]);
-    makeFighter('red', false, 0, keys[3]);
-    makeFighter('red', false, 1, keys[4]);
-    makeFighter('red', false, 2, keys[5]);
+    makeFighter('blue', false, 1, 'technohav', 'TechnoHav');
+    makeFighter('blue', false, 2, 'corgi', 'Corgi');
+    makeFighter('red', false, 0, 'husky', 'Husky');
+    makeFighter('red', false, 1, 'capybara', 'Capybara');
+    makeFighter('red', false, 2, 'golden', 'Golden');
   }
+
   questEvent('play');
   $('menu').classList.add('hidden');
   $('end').classList.add('hidden');
-  state = 'playing';
   updateWallet();
+
+  if (mode === 'free') {
+    state = 'playing';
+  } else {
+    state = 'intro';
+    showIntroCards(() => { state = 'playing'; });
+  }
 }
 
 function endMatch(winText, cls) {
   state = 'ended';
   $('bossBar').classList.add('hidden');
+  $('hudConsumables').classList.add('hidden');
   $('quitBtn').classList.add('hidden');
   $('rideBtn').classList.add('hidden');
   if (cls === 'win') {
     save.gold += mode === 'boss' ? BOSS_REWARD_GOLD : WIN_GOLD;
     save.gems += mode === 'boss' ? BOSS_REWARD_GEMS : 5;
+    save.trophies = (save.trophies || 33855) + 8;
     questEvent('win'); sfx('win');
   } else sfx('lose');
   persist(); updateWallet();
@@ -1248,12 +1463,51 @@ function endMatch(winText, cls) {
   $('endTitle').className = cls;
   $('endText').textContent = mode === 'boss' ? (cls === 'win' ? 'Ejder Boss yenildi! +10000 Altın, +10 Elmas' : 'Boss savaşı kaybedildi') : `Mavi ${scores.blue} - ${scores.red} Kırmızı`;
   const cardHtml = f => {
-    const fb = render3DSprite(f.breedKey);
-    return `<div class="ec"><img src="assets/sprites/${f.breedKey}.png" onerror="this.onerror=null;this.src='${fb}'"><div class="en">${BREEDS[f.breedKey].name}</div><div class="es"><span>💎${f.st.cubes}</span><span>💀${f.st.dead}</span></div></div>`;
+    const art = getCharacterArt(f.breedKey);
+    return `<div class="ec"><img src="assets/sprites/${f.breedKey}.png" onerror="this.onerror=null;this.src='${art}'"><div class="en">${f.name}</div><div class="es"><span>💎${f.st.cubes}</span><span>💀${f.st.dead}</span></div></div>`;
   };
   $('endBlue').innerHTML = fighters.filter(f => f.team === 'blue').map(cardHtml).join('');
   $('endRed').innerHTML = fighters.filter(f => f.team === 'red').map(cardHtml).join('');
   $('end').classList.remove('hidden');
+}
+
+// ---------- Maç İçi İksir, Bomba ve Emojiler ----------
+function updateConsumableBtns() {
+  $('bombBtn').textContent = `💣 Bomba (${save.bombs || 0})`;
+  $('hpPotionBtn').textContent = `❤️ Can (${save.hpPotions || 0})`;
+  $('potionBtn').textContent = `🧪 Hız (${save.potions || 0})`;
+}
+$('hpPotionBtn').addEventListener('click', () => {
+  if (!player || !player.alive || !(save.hpPotions > 0)) return;
+  save.hpPotions--; player.hp = player.maxHp;
+  persist(); updateConsumableBtns(); sfx('pickup');
+});
+$('potionBtn').addEventListener('click', () => {
+  if (!player || !player.alive || !(save.potions > 0)) return;
+  save.potions--; player.boost = Math.max(player.boost, 5);
+  persist(); updateConsumableBtns(); sfx('ability');
+});
+$('bombBtn').addEventListener('click', () => {
+  if (!player || !player.alive || !(save.bombs > 0)) return;
+  save.bombs--;
+  for (const e of enemies(player)) {
+    const dx = e.pos.x - player.pos.x, dz = e.pos.z - player.pos.z, d = Math.hypot(dx, dz);
+    if (d < 12) damage(e, 2800, dx / (d || 1), dz / (d || 1));
+  }
+  persist(); updateConsumableBtns(); sfx('chest');
+});
+function buildEmoteBar() {
+  const bar = $('emotes'); bar.innerHTML = '';
+  for (const e of EMOTES) {
+    const btn = document.createElement('button');
+    btn.textContent = e.emoji;
+    btn.addEventListener('click', () => {
+      const m = $('msg'); m.textContent = `${player ? player.name : 'Oyuncu'}: ${e.emoji}`;
+      m.style.display = 'block';
+      clearTimeout(m._t); m._t = setTimeout(() => m.style.display = 'none', 1600);
+    });
+    bar.appendChild(btn);
+  }
 }
 
 // ---------- Kontroller ----------
@@ -1261,19 +1515,13 @@ const keysDown = new Set();
 window.addEventListener('keydown', e => {
   keysDown.add(e.code);
   if (e.code === 'Space') { e.preventDefault(); castSkill(player); }
-  if (e.code === 'ShiftLeft') jumpPressed = true;
+  if (e.code === 'ShiftLeft' && player && player.alive && player.y <= groundAt(player) + 0.05) { player.vy = 10; sfx('jump'); }
 });
-window.addEventListener('keyup', e => {
-  keysDown.delete(e.code);
-  if (e.code === 'ShiftLeft') jumpPressed = false;
-});
+window.addEventListener('keyup', e => keysDown.delete(e.code));
 renderer.domElement.addEventListener('mousedown', e => { if (e.button === 0 && state === 'playing') attack(player); });
-$('btnAtk').addEventListener('pointerdown', () => { atkPressed = true; attack(player); });
-$('btnAtk').addEventListener('pointerup', () => { atkPressed = false; });
-$('btnAb').addEventListener('pointerdown', () => { abPressed = true; castSkill(player); });
-$('btnAb').addEventListener('pointerup', () => { abPressed = false; });
-$('btnJump').addEventListener('pointerdown', () => { jumpPressed = true; if (player && player.alive && player.y <= groundAt(player) + 0.05) { player.vy = 10; sfx('jump'); } });
-$('btnJump').addEventListener('pointerup', () => { jumpPressed = false; });
+$('btnAtk').addEventListener('pointerdown', () => attack(player));
+$('btnAb').addEventListener('pointerdown', () => castSkill(player));
+$('btnJump').addEventListener('pointerdown', () => { if (player && player.alive && player.y <= groundAt(player) + 0.05) { player.vy = 10; sfx('jump'); } });
 
 $('rideBtn').addEventListener('click', () => {
   if (!player) return;
@@ -1288,6 +1536,7 @@ $('flyUp').addEventListener('pointerdown', () => { if (player && player.ride) pl
 $('flyDown').addEventListener('pointerdown', () => { if (player && player.ride) player.y = Math.max(0, player.y - 2.5); });
 $('quitBtn').addEventListener('click', () => {
   state = 'menu';
+  $('hudConsumables').classList.add('hidden');
   $('quitBtn').classList.add('hidden');
   $('rideBtn').classList.add('hidden');
   $('flyUp').classList.add('hidden');
@@ -1310,33 +1559,26 @@ const resetJoy = () => { joyActive = false; joyVec = { x: 0, z: 0 }; $('knob').s
 $('joy').addEventListener('pointerup', resetJoy);
 $('joy').addEventListener('pointercancel', resetJoy);
 
+$('layoutBtn').addEventListener('click', () => { document.body.classList.add('editLayout'); $('layoutBtn').classList.add('hidden'); $('layoutDone').classList.remove('hidden'); });
+$('layoutDone').addEventListener('click', () => { document.body.classList.remove('editLayout'); $('layoutDone').classList.add('hidden'); $('layoutBtn').classList.remove('hidden'); });
+
 // ---------- Menü, Savaşçılar & Mağaza ----------
 function updateWallet() {
   $('wGold').textContent = save.gold;
   $('wGems').textContent = save.gems;
   $('boxTop').textContent = save.boxes || 0;
+  $('trophyShow').textContent = (save.trophies || 33855).toLocaleString('tr-TR');
   if ($('boxCount')) $('boxCount').textContent = save.boxes || 0;
   if ($('shopGold')) $('shopGold').textContent = `Altın: ${save.gold} · Elmas: ${save.gems}`;
 }
 function isUnlocked(k) { return k === 'shiba' || !BREED_PRICE[k] || save.unlocked.includes(k); }
 
 const pvCanvas = $('previewCanvas'), pvRenderer = new THREE.WebGLRenderer({ canvas: pvCanvas, alpha: true, antialias: true });
-pvRenderer.setSize(240, 280);
-const pvScene = new THREE.Scene(), pvCam = new THREE.PerspectiveCamera(45, 240 / 280, 0.1, 50);
+pvRenderer.setSize(220, 260);
+const pvScene = new THREE.Scene(), pvCam = new THREE.PerspectiveCamera(45, 220 / 260, 0.1, 50);
 pvCam.position.set(0, 2.2, 4.4); pvCam.lookAt(0, 1.2, 0);
 pvScene.add(new THREE.HemisphereLight(0xffffff, 0x334466, 1.2));
 let pvDog = null;
-
-function render3DSprite(key) {
-  if (spriteFallbackCache[key]) return spriteFallbackCache[key];
-  const tmp = buildDog(0x2f7ff0, BREEDS[key] || BREEDS.shiba);
-  tmp.g.rotation.y = 0.45;
-  pvScene.add(tmp.g);
-  pvRenderer.render(pvScene, pvCam);
-  spriteFallbackCache[key] = pvCanvas.toDataURL('image/png');
-  pvScene.remove(tmp.g);
-  return spriteFallbackCache[key];
-}
 
 function rebuildPreview() {
   if (pvDog) pvScene.remove(pvDog.g);
@@ -1347,23 +1589,16 @@ function rebuildPreview() {
 
 function refreshBreedUI() {
   const b = BREEDS[viewBreed] || BREEDS.shiba;
-  bindBreedImage($('breedImg'), viewBreed);
-  bindBreedImage($('avatarImg'), selectedBreed);
+  const lv = getLv(viewBreed);
+  bindCharacterImg($('breedImg'), viewBreed);
+  bindCharacterImg($('avatarImg'), selectedBreed);
   $('nickShow').textContent = localStorage.getItem('doggame_nick') || 'Harzem1903';
+  $('heroLv').textContent = String(lv);
   const locked = !isUnlocked(viewBreed);
-  $('breedInfo').textContent = `${b.name} · ${b.abil}: ${b.desc}`;
+  $('breedInfo').textContent = `${b.name} — ${b.abil}: ${b.desc}`;
   $('breedBuy').classList.toggle('hidden', !locked);
   if (locked) $('breedBuy').textContent = `🔓 Aç (${BREED_PRICE[viewBreed]} 💎)`;
   else selectedBreed = viewBreed;
-
-  const grid = $('breeds'); grid.innerHTML = '';
-  for (const k of Object.keys(BREEDS)) {
-    const el = document.createElement('button');
-    el.className = 'breed' + (k === viewBreed ? ' sel' : '');
-    el.textContent = BREEDS[k].name.slice(0, 7);
-    el.addEventListener('click', () => { viewBreed = k; refreshBreedUI(); });
-    grid.appendChild(el);
-  }
 }
 
 $('breedBuy').addEventListener('click', () => {
@@ -1380,21 +1615,33 @@ function openFighters() {
   const grid = $('fgGrid'); grid.innerHTML = '';
   for (const k of Object.keys(BREEDS)) {
     const b = BREEDS[k], lock = !isUnlocked(k), lv = getLv(k);
-    const fb = render3DSprite(k);
+    const art = getCharacterArt(k);
     const card = document.createElement('div');
     card.className = 'fgCard' + (k === viewBreed ? ' sel' : '') + (lock ? ' lock' : '');
-    card.innerHTML = `${lock ? '<span class="lk">🔒</span>' : ''}<span class="lv">Sv ${lv}</span><img src="assets/sprites/${k}.png" onerror="this.onerror=null;this.src='${fb}'"><span>${b.name}</span>`;
+    card.innerHTML = `${lock ? '<span class="lk">🔒</span>' : ''}<span class="lv">Sv ${lv}</span><img src="assets/sprites/${k}.png" onerror="this.onerror=null;this.src='${art}'"><span>${b.name}</span>`;
     card.addEventListener('click', () => { viewBreed = k; refreshBreedUI(); openFighters(); });
     grid.appendChild(card);
   }
-  const b = BREEDS[viewBreed], lv = getLv(viewBreed), lock = !isUnlocked(viewBreed), fb = render3DSprite(viewBreed);
-  $('fgDetail').innerHTML = `<img src="assets/sprites/${viewBreed}.png" onerror="this.onerror=null;this.src='${fb}'"><div class="fgInfo"><h3>${b.name} (Sv ${lv}/${MAX_LV})</h3><div class="fgStat">Can: ${Math.round(b.hp * lvMul(lv))} · Saldırı: ${Math.round(b.atk * lvMul(lv))}</div><div class="fgDesc">${b.abil}: ${b.desc}</div><button id="fgUp" ${lock || lv >= MAX_LV ? 'disabled' : ''}>Seviye Atlat (${UP_GOLD} Altın + ${UP_GEMS} 💎)</button></div>`;
+  const b = BREEDS[viewBreed], lv = getLv(viewBreed), lock = !isUnlocked(viewBreed), art = getCharacterArt(viewBreed);
+  $('fgDetail').innerHTML = `<img src="assets/sprites/${viewBreed}.png" onerror="this.onerror=null;this.src='${art}'">
+    <div class="fgInfo">
+      <h3>${b.name} (Sv ${lv}/${MAX_LV})</h3>
+      <div class="fgStat">❤️ Can: ${Math.round(b.hp * lvMul(lv))} · ⚔️ Saldırı: ${Math.round(b.atk * lvMul(lv))}</div>
+      <div class="fgDesc">✨ ${b.abil}: ${b.desc}</div>
+      <div class="fgBtns">
+        <button id="fgSelBtn" ${lock ? 'disabled' : ''}>${selectedBreed === viewBreed ? '✅ Seçili Karakter' : 'Seç'}</button>
+        <button id="fgUp" ${lock || lv >= MAX_LV ? 'disabled' : ''}>${lv >= MAX_LV ? 'En Yüksek Seviye' : `Yükselt (${UP_GOLD} Altın)`}</button>
+      </div>
+    </div>`;
+  const selBtn = $('fgSelBtn');
+  if (selBtn && !selBtn.disabled) {
+    selBtn.addEventListener('click', () => { selectedBreed = viewBreed; refreshBreedUI(); openFighters(); });
+  }
   const up = $('fgUp');
   if (up && !up.disabled) {
     up.addEventListener('click', () => {
-      if (save.gold < UP_GOLD || save.gems < UP_GEMS) return;
-      save.gold -= UP_GOLD; save.gems -= UP_GEMS;
-      save.levels[viewBreed] = lv + 1;
+      if (save.gold < UP_GOLD) return;
+      save.gold -= UP_GOLD; save.levels[viewBreed] = lv + 1;
       persist(); updateWallet(); openFighters();
     });
   }
@@ -1405,7 +1652,6 @@ function openShop() {
   tryOn = null; rebuildPreview();
   const list = $('shopList'); list.innerHTML = '';
   for (const it of SHOP) {
-    if (it.secret && !save.owned.includes(it.id)) continue;
     const row = document.createElement('div'); row.className = 'item';
     const owned = it.type !== 'potion' && save.owned.includes(it.id);
     const curTxt = it.cur === 'gem' ? '💎' : '🐾';
@@ -1441,18 +1687,14 @@ function openShop() {
 }
 
 document.querySelectorAll('.playBtn').forEach(b => b.addEventListener('click', () => startMatch(selectedEvent)));
-document.querySelectorAll('.mode[data-mode="1v1"]').forEach(b => b.addEventListener('click', () => startMatch('1v1')));
+document.querySelectorAll('.sb[data-mode="1v1"]').forEach(b => b.addEventListener('click', () => startMatch('1v1')));
 $('freeBtn').addEventListener('click', () => startMatch('free'));
 $('mapBtn').addEventListener('click', () => applyMap(mapIndex + 1));
 $('tailBtn').addEventListener('click', () => {
-  const order = ['curl', 'straight', 'fluffy', 'stub'];
-  const names = { curl: 'Kıvrık', straight: 'Düz', fluffy: 'Tüylü', stub: 'Kısa' };
-  const cur = localStorage.getItem('doggame_tail') || 'curl';
-  const nxt = order[(order.indexOf(cur) + 1) % order.length];
-  localStorage.setItem('doggame_tail', nxt);
-  $('tailShow').textContent = names[nxt];
+  const order = ['Kıvrık', 'Düz', 'Tüylü', 'Kısa'];
+  const cur = $('tailShow').textContent;
+  $('tailShow').textContent = order[(order.indexOf(cur) + 1) % order.length];
 });
-$('tailShow').textContent = 'Kıvrık';
 $('fightersBtn').addEventListener('click', openFighters);
 $('fgClose').addEventListener('click', () => $('fighters').classList.add('hidden'));
 $('navShop').addEventListener('click', openShop);
@@ -1462,11 +1704,11 @@ $('questClose').addEventListener('click', () => $('quests').classList.add('hidde
 $('boxOpenBtn').addEventListener('click', () => {
   if (!(save.boxes > 0)) return;
   save.boxes--;
-  const gold = 200 + Math.floor(Math.random() * 600), gems = Math.floor(Math.random() * 6);
+  const gold = 250 + Math.floor(Math.random() * 650), gems = 1 + Math.floor(Math.random() * 6);
   save.gold += gold; save.gems += gems;
   persist(); updateWallet(); renderQuests();
   $('boxTitle').textContent = 'Kutu Açıldı!';
-  $('boxRewards').textContent = `+${gold} Altın` + (gems ? `\n+${gems} Elmas` : '');
+  $('boxRewards').textContent = `+${gold} Altın\n+${gems} Elmas`;
   $('giftLid').classList.add('open'); $('boxRays').classList.add('on'); $('boxOk').disabled = false;
   $('boxPanel').classList.remove('hidden');
 });
@@ -1478,23 +1720,20 @@ $('howBtn').addEventListener('click', () => $('howPanel').classList.remove('hidd
 $('howClose').addEventListener('click', () => $('howPanel').classList.add('hidden'));
 $('setBtn').addEventListener('click', () => $('setPanel').classList.toggle('hidden'));
 $('sfxBtn').addEventListener('click', () => { sfxOn = !sfxOn; localStorage.setItem('doggame_sfx', sfxOn ? 'on' : 'off'); $('sfxShow').textContent = sfxOn ? 'Açık' : 'Kapalı'; });
-$('sfxShow').textContent = sfxOn ? 'Açık' : 'Kapalı';
 $('botDiffBtn').addEventListener('click', () => { botLevel = (botLevel + 1) % BOT_LEVELS.length; localStorage.setItem('doggame_botlvl', String(botLevel)); $('botDiffShow').textContent = BOT_LEVELS[botLevel].name; });
-$('botDiffShow').textContent = BOT_LEVELS[botLevel].name;
 $('codeBtn').addEventListener('click', () => { $('codeMsg').textContent = redeem($('codeIn').value); $('codeIn').value = ''; });
 $('nickBtn').addEventListener('click', () => { $('nickIn').value = localStorage.getItem('doggame_nick') || 'Harzem1903'; $('nickPanel').classList.remove('hidden'); });
 $('nickSave').addEventListener('click', () => { localStorage.setItem('doggame_nick', ($('nickIn').value || 'Harzem1903').trim().slice(0, 16)); $('nickPanel').classList.add('hidden'); refreshBreedUI(); });
 $('nickClose').addEventListener('click', () => $('nickPanel').classList.add('hidden'));
 $('navOnline').addEventListener('click', () => $('lobby').classList.remove('hidden'));
 $('lobbyClose').addEventListener('click', () => $('lobby').classList.add('hidden'));
-$('onlineListBtn').addEventListener('click', () => $('onlinePanel').classList.remove('hidden'));
-$('onlineListClose').addEventListener('click', () => $('onlinePanel').classList.add('hidden'));
+$('joinBtn').addEventListener('click', () => { $('lobby').classList.add('hidden'); startMatch('3v3'); });
 $('evBtn').addEventListener('click', () => $('evPanel').classList.toggle('hidden'));
 document.querySelectorAll('.evCard').forEach(c => c.addEventListener('click', () => {
   document.querySelectorAll('.evCard').forEach(x => x.classList.remove('sel'));
   c.classList.add('sel');
   selectedEvent = c.dataset.ev;
-  $('evName').textContent = selectedEvent === 'boss' ? 'Boss Savaşı' : 'Enerji Küpü 3v3';
+  $('evName').textContent = selectedEvent === 'boss' ? 'BOSS SAVAŞI' : 'ENERJİ KÜPÜ 3v3';
   $('evIcon').textContent = selectedEvent === 'boss' ? '👹' : '💠';
   document.querySelector('.playBtn small').textContent = selectedEvent === 'boss' ? 'Boss Savaşı' : '3 vs 3';
   $('evPanel').classList.add('hidden');
@@ -1506,7 +1745,7 @@ updateWallet();
 refreshBreedUI();
 buildWorld(100);
 
-// ---------- Ana Oyun Döngüsü ----------
+// ---------- Ana 3B Döngüsü ----------
 let lastT = performance.now();
 function animate(now) {
   requestAnimationFrame(animate);
@@ -1519,7 +1758,7 @@ function animate(now) {
   if (state === 'playing' && player) {
     if (mode !== 'free') remaining = Math.max(0, remaining - dt);
     const m = Math.floor(remaining / 60), s = Math.floor(remaining % 60);
-    $('timer').textContent = mode === 'free' ? '∞' : `${m}:${s < 10 ? '0' : ''}${s}`;
+    $('timer').textContent = mode === 'free' ? '⏱️ ∞' : `⏱️ ${m}:${s < 10 ? '0' : ''}${s}`;
     $('scoreB').textContent = scores.blue;
     $('scoreR').textContent = scores.red;
 
@@ -1549,7 +1788,7 @@ function animate(now) {
       if (!f.alive) {
         if (f.isBoss) { endMatch('BOSS YENİLDİ!', 'win'); return; }
         f.respawn -= dt;
-        f.view.g.visible = false; f.bar.g.visible = false;
+        f.view.g.visible = false; f.hud.mesh.visible = false;
         if (f.respawn <= 0) { f.alive = true; f.hp = f.maxHp; f.pos.copy(f.spawn); f.shield = 5; f.view.disc.visible = true; f.view.g.visible = true; }
         continue;
       }
@@ -1592,18 +1831,16 @@ function animate(now) {
       f.view.shieldMesh.visible = f.shield > 0 || f.invuln > 0;
       poseDog(f.view, { walkT: f.walkT, moving: f.moving, vel: f.vel, airborne: !f.ride && f.y > groundAt(f) + 0.05, atkP: f.atkAnim > 0 ? 1 - f.atkAnim / 0.3 : -1, abP: f.abAnim > 0 ? 1 - f.abAnim / 0.45 : -1, stun: f.stun, clock });
 
-      f.bar.g.position.set(f.pos.x, (f.isBoss ? 6.2 : 3.1) + f.y, f.pos.z);
-      f.bar.g.lookAt(camera.position);
-      const r = Math.max(0.001, f.hp / f.maxHp);
-      f.bar.fill.scale.x = r;
-      f.bar.fill.position.x = -0.8 * (1 - r);
+      f.hud.mesh.position.set(f.pos.x, (f.isBoss ? 6.5 : 3.35) + f.y, f.pos.z);
+      f.hud.mesh.lookAt(camera.position);
+      if (Math.abs(f.hud.lastHp - f.hp) >= 1) { f.hud.lastHp = f.hp; f.hud.draw(f.hp); }
     }
 
     for (let i = pickups.length - 1; i >= 0; i--) {
       const p = pickups[i];
       p.mesh.rotation.y += dt * 2.5;
       for (const f of fighters) {
-        if (f.alive && !f.isBoss && Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 2.0) {
+        if (f.alive && !f.isBoss && Math.hypot(f.pos.x - p.x, f.pos.z - p.z) < 2.2) {
           f.hp = Math.min(f.maxHp, f.hp + Math.round(f.maxHp * 0.4));
           f.st.cubes++;
           scores[f.team]++;
@@ -1617,7 +1854,7 @@ function animate(now) {
     $('hypnoFx').classList.toggle('on', player.hypno > 0);
     updateInvisFx();
 
-    camera.position.lerp(new THREE.Vector3(player.pos.x, 14 + player.y, player.pos.z + 18), 0.12);
+    camera.position.lerp(new THREE.Vector3(player.pos.x, 14.5 + player.y, player.pos.z + 18.5), 0.12);
     camera.lookAt(player.pos.x, 1.2 + player.y, player.pos.z);
 
     if (mode === 'boss') {
